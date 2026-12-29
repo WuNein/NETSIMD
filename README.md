@@ -28,7 +28,7 @@
 
 - **多运行时统一编排**：
   - **独立 QEMU/KVM**（支持 Golden Booted Snapshot 亚秒级启动、0%-CPU Frozen Warm Pool、`virtio-net-pci` + 内核 `vhost-net` 零拷贝高速路径、QEMU VNC 与 OOB 端口映射）。
-  - **共享弹性 `ensp-pod`**（华为 NE8000 / S6730H-V2 / AirEngine AC+AP 共享单 KVM Pod，`virtio-balloon` 自动内存回收，支持 Golden Pod Snapshot 秒级恢复）。
+  - **共享弹性 `ensp-pod`**（华为 NE8000 / S6730H-V2 / AirEngine AC+AP 共享单 KVM Pod，全系支持 `zstd zram` 冷页压缩 + 按需 HugePages + `virtio-balloon` 内存回收，支持 Golden Pod Snapshot 秒级恢复；6× NE8000 实测 6.2:1 压缩，宿主机 PSS 可压至 ~7.4–8.0 GiB，可通过 `NETSIM_NE8000_POD_MAX_MB` / `NETSIM_S6700_POD_MAX_MB` / `NETSIM_WLAN_POD_MAX_MB` 调节上限）。
   - **轻量验证容器**（Alpine / Ubuntu Docker 容器通过静态 `netsim-nic-agent` 接入用户态 PatchPanel，200ms 拉起）。
   - **硬件桥接与跨主机联邦**：支持 `tap_bridge`（直连宿主机 Mellanox ConnectX-4 Lx SR-IOV VF 跑真实硬件 `mlx5_ib` RoCEv2）、`remote_udp`（跨主机 L2-over-UDP 自动隧道调度）、以及无 Root `nat_cloud`（基于 `slirp4netns --netns-type=tapfd`，自带 DHCP/DNS/NAT 与热更新端口映射）。
 - **零重启热插拔与可观测数据面**：
@@ -154,7 +154,7 @@ $CLI destroy "$SBX"
   python3 scripts/hcie/preconfig.py           # 并发刷入 21 台华为设备 + 7 台容器 + FreeRADIUS + 802.1X/Wi-Fi 预配置
 
   # 方式 2：SRv6 广域网 + 完整 X 园区版（6× NE8000 pic_slot=5 FastIO + 完全一致的 X 园区与 4 Export）
-  python3 scripts/hcie/lab.py up --wan srv6   # 全本地建议 32GB+ 内存，或加 --pe-worker worker1 把 6 台 NE8000 放到远端
+  python3 scripts/hcie/lab.py up --wan srv6   # 6× NE8000 Pod 已开启 zstd zram（~7.4-8.0 GiB PSS）；全本地建议 24-32GB 内存，或加 --pe-worker worker1 放远端
   python3 scripts/hcie/preconfig.py           # 自动识别 NE8000 并转为 VRPv8 GE0/5/x 预配置 + commit
 
   # 导出按角色分组的 MobaXterm 书签

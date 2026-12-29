@@ -110,6 +110,10 @@ func wlanPod(tplID string) bool {
 	return tplID == "huaweiwlan" || tplID == "huaweiac" || tplID == "huaweiap"
 }
 
+func ne8000Pod(tplID string) bool {
+	return strings.Contains(strings.ToLower(tplID), "ne8000")
+}
+
 // EnsurePodBaseOverlay locates the offline-built CoW base overlay for an eNSP Pro Pod group.
 // Base overlays are prepared offline via `python3 netsim/scripts/images/ensppod/build_pod_base.py <group>`
 // so netsimd itself performs zero runtime disk patching or binary injection.
@@ -234,6 +238,26 @@ func NewPod(id, tplID, baseOverlay, workDir string, panel *dataplane.PatchPanel)
 			}
 		} else if defaultWlanMax < maxRAM {
 			maxRAM = defaultWlanMax
+		}
+	} else if ne8000Pod(tplID) {
+		// NE8000X-M14 Pods enable 16 GiB in-RAM zstd zram + on-demand HugePages +
+		// gentle post-boot cold-page compression so 6x NE8000 fit comfortably on
+		// 16-24 GiB hosts (~5.5-7 GiB Host PSS) without tripping VRPv8 MemReli 85%
+		// during GE0/5/x linecard registration.
+		defaultNE8kMax := 8192
+		if hostTotalRAMMB() > 32768 {
+			defaultNE8kMax = 16384
+		}
+		if capMB := os.Getenv("NETSIM_NE8000_POD_MAX_MB"); capMB != "" {
+			limit, err := strconv.Atoi(capMB)
+			if err != nil || limit < 4096 {
+				return nil, fmt.Errorf("NETSIM_NE8000_POD_MAX_MB must be an integer >= 4096")
+			}
+			if limit < maxRAM {
+				maxRAM = limit
+			}
+		} else if defaultNE8kMax < maxRAM {
+			maxRAM = defaultNE8kMax
 		}
 	}
 	cpus := runtime.NumCPU() * 2 / 3

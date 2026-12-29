@@ -226,16 +226,15 @@ def bootstrap_pod():
         create = device_operation.create_container
         if SW:
             setup_switch(create)
-        if SW or P.get('type') == 'ac':
-            # Allocate 2 MiB HugePages strictly on-demand via nr_overcommit_hugepages
-            # instead of pre-locking 200 pages/board (2.4 GiB idle waste for 6 switches!).
-            import utils as vpnf_utils
-            def on_demand_hugepages(n):
-                cap = max(int(n), 1200)
-                Path('/proc/sys/vm/nr_hugepages').write_text('0\n')
-                Path('/sys/kernel/mm/hugepages/hugepages-2048kB/nr_overcommit_hugepages').write_text(f'{cap}\n')
-            vpnf_utils.setup_huge_page = on_demand_hugepages
-            on_demand_hugepages(1200)
+        # Allocate 2 MiB HugePages strictly on-demand via nr_overcommit_hugepages across
+        # ALL Pod types (S6700, WLAN AC, and NE8000) instead of pre-locking static nr_hugepages.
+        import utils as vpnf_utils
+        def on_demand_hugepages(n):
+            cap = max(int(n), 2400)
+            Path('/proc/sys/vm/nr_hugepages').write_text('0\n')
+            Path('/sys/kernel/mm/hugepages/hugepages-2048kB/nr_overcommit_hugepages').write_text(f'{cap}\n')
+        vpnf_utils.setup_huge_page = on_demand_hugepages
+        on_demand_hugepages(2400)
         create.utils.get_network_mode = lambda alias: 'bridge'
 
         # Patch map_container_network so management interface (c_<alias>_m) becomes container eth0
@@ -561,14 +560,14 @@ def delete_node(alias):
                     devlist.write_text(json.dumps(dl, indent=2))
             except Exception:
                 pass
-        # Reclaim unused HugePages proportionally so virtio_balloon can return RAM to host!
+        # Keep static nr_hugepages=0 (on-demand overcommit) so virtio_balloon can return RAM to host!
         try:
             with STATE_LOCK:
                 remaining = len(NODES)
             cfg = json.loads(Path(f"/opt/vpnf/configs/vpnf_container_{P['type']}_x86_64.json").read_text())
             per_dev_hp = int(cfg.get('hugepage_utilization', 100))
-            target_hp = remaining * per_dev_hp
-            Path('/proc/sys/vm/nr_hugepages').write_text(f'{target_hp}\n')
+            target_hp = max(remaining * per_dev_hp, 2400 if remaining > 0 else 0)
+            Path('/proc/sys/vm/nr_hugepages').write_text('0\n')
             Path('/sys/kernel/mm/hugepages/hugepages-2048kB/nr_overcommit_hugepages').write_text(f'{target_hp}\n')
         except Exception:
             pass
@@ -795,7 +794,47 @@ def get_stats():
         except Exception:
             pass
 
-    return 200, {'nodes_rss_mb': node_rss, 'link_stats': link_stats}
+    zram_orig_mb = 0
+    zram_compr_mb = 0
+    try:
+        mm = Path('/sys/block/zram0/mm_stat').read_text().split()
+        zram_orig_mb = int(mm[0]) // (1024 * 1024)
+        zram_compr_mb = int(mm[2]) // (1024 * 1024)
+    except Exception:
+        pass
+    hp_total = 0
+    hp_free = 0
+    mem_free_mb = 0
+    mem_avail_mb = 0
+    cached_mb = 0
+    try:
+        for line in Path('/proc/meminfo').read_text().splitlines():
+            if line.startswith('HugePages_Total:'):
+                hp_total = int(line.split()[1])
+            elif line.startswith('HugePages_Free:'):
+                hp_free = int(line.split()[1])
+            elif line.startswith('MemFree:'):
+                mem_free_mb = int(line.split()[1]) // 1024
+            elif line.startswith('MemAvailable:'):
+                mem_avail_mb = int(line.split()[1]) // 1024
+            elif line.startswith('Cached:'):
+                cached_mb = int(line.split()[1]) // 1024
+    except Exception:
+        pass
+    balloon = Path('/sys/bus/virtio/drivers/virtio_balloon').exists()
+
+    return 200, {
+        'nodes_rss_mb': node_rss,
+        'link_stats': link_stats,
+        'zram_orig_mb': zram_orig_mb,
+        'zram_compr_mb': zram_compr_mb,
+        'hugepages_total': hp_total,
+        'hugepages_free': hp_free,
+        'mem_free_mb': mem_free_mb,
+        'mem_avail_mb': mem_avail_mb,
+        'cached_mb': cached_mb,
+        'balloon': balloon,
+    }
 
 
 def switch_reserve(mem, count):
@@ -875,7 +914,7 @@ def handle_console_stream(conn, alias):
             if './location' in top and ' -n CONSOLE ' in top:
                 if SW:
                     switch_ready(alias)
-                elif P.get('type') == 'ac':
+                else:
                     with STATE_LOCK:
                         nobj = NODES.get(alias)
                         first = bool(nobj and not nobj.get('console_seen'))
@@ -883,9 +922,14 @@ def handle_console_stream(conn, alias):
                             nobj['console_seen'] = True
                             snap = {alias: nobj}
                     if first:
-                        # Gently swap cold AC boot pages into zstd zram & report free pages to Host
-                        # once AC finishes post-CONSOLE module init (~35s).
-                        threading.Timer(35.0, lambda s=snap: (reclaim_switch_memory(s, target_mb=640), drop_caches())).start()
+                        # Gently compress cold VRPv8 boot pages into zstd zram & report free pages
+                        # to Host once post-CONSOLE module / linecard init completes.
+                        delay_s = 35.0 if P.get('type') == 'ac' else 45.0
+                        target_mb = 640 if P.get('type') == 'ac' else 704
+                        threading.Timer(
+                            delay_s,
+                            lambda s=snap, t=target_mb: (reclaim_switch_memory(s, target_mb=t), drop_caches()),
+                        ).start()
                 time.sleep(1.5)
                 break
             time.sleep(1.0)
@@ -1064,8 +1108,13 @@ class AgentHandler(socketserver.BaseRequestHandler):
                 code, resp = get_stats()
                 send_http(conn, code, resp)
             elif method == 'POST' and path == '/reclaim':
+                with STATE_LOCK:
+                    snap = dict(NODES)
+                default_target = 448 if SW else (640 if P.get('type') == 'ac' else 704)
+                t_mb = int(body.get('target_mb', default_target)) if isinstance(body, dict) else default_target
+                reclaim_switch_memory(snap, target_mb=t_mb)
                 drop_caches()
-                send_http(conn, 200, {'status': 'ok'})
+                send_http(conn, 200, {'status': 'ok', 'target_mb': t_mb})
             else:
                 send_http(conn, 404, {'error': f'unknown route {method} {path}'})
         except Exception as e:
