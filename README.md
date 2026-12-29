@@ -139,13 +139,19 @@ $CLI destroy "$SBX"
 
 ---
 
-## HCIE 实验镜像快速准备（开箱指南）
+## HCIE 实验镜像与一键预配置（开箱指南）
 
 - 本仓库的 GitHub Release 仅发布 **100% 自研的预编译二进制与补丁组件**（`netsimd`、`netsim-nic-agent`、`ar-port-bridge`、`s5700-redirect-relay`、`libhws6700_nac_adapter.so`、`libne8k_fastio.so`），不包含商业厂商 `.qcow2`。
 - 社区基准镜像参考（EmulatedLab 分享：`https://pan.baidu.com/s/1pne2aQzVlnKGBhMiypomHg?pwd=4yhd`）。**注意**：上游后续更新过部分镜像，新版可能与魔改后的 `huaweis6700`（NAC）和 `x-s5700-redirect` 不兼容；请先按 [scripts/images/README.md](scripts/images/README.md) 中的 **SHA-256 校验表**核对版本，再一键生成底座：
   ```bash
   bash scripts/images/prepare_hcie.sh --images-dir ./images --data-dir ./data --check
   bash scripts/images/prepare_hcie.sh --images-dir ./images --data-dir ./data --patch-dir ./patches
+  ```
+- **HCIE-Datacom 完整拓扑 + 考场初始预配置一键启动**（预配置脚本已在 [scripts/hcie/preconfig.py](scripts/hcie/preconfig.py) 中内置，不含 PDF 题本）：
+  ```bash
+  python3 scripts/hcie/lab.py up              # 拉起完整 HCIE 拓扑（含 AC + 2 AP + Wi-Fi STA；加 --no-wlan 跳过无线）
+  python3 scripts/hcie/preconfig.py           # 并发刷入 21 台华为设备 + 7 台容器 + FreeRADIUS + 802.1X/Wi-Fi 预配置
+  python3 scripts/hcie/export_mobaxterm.py --host <LAN_IP>  # 按分区导出 MobaXterm 书签
   ```
 
 ---

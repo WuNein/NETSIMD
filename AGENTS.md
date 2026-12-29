@@ -143,22 +143,24 @@ CLI="python3 skill/netrl-sandbox/scripts/netsim_cli.py"
 # 1) 快速冒烟测试（零 Root 上网 nat_cloud + Alpine + SONiC-VS）
 SBX=$($CLI create --file labs/nat-cloud-starter.lab.json --id-only)
 
-# 或拉起 HCIE 精简/完整拓扑：
-# SBX=$($CLI create --file labs/hcie-t1-pod.lab.json --id-only)
-# SBX=$($CLI create --file labs/hcie-full-pod.lab.json --id-only)
+# 2) 或一键拉起完整 HCIE-Datacom 实验 + 刷入全部初始预配置（21 台华为设备 + 7 台容器 + FreeRADIUS + AC/AP/STA）：
+#    python3 scripts/hcie/lab.py up              # 默认含 AC + 2 AP + Wi-Fi STA（不带无线可加 --no-wlan）
+#    python3 scripts/hcie/preconfig.py           # 并发刷入考场初始预配置 + FreeRADIUS 账号(hr/market/procure/finance)
+#    python3 scripts/hcie/export_mobaxterm.py --host "$LAN_IP"   # 按角色分组导出 MobaXterm 书签
+#    （纯空拓扑也可用 $CLI create --file labs/hcie-t1-pod.lab.json 或 labs/hcie-full-pod.lab.json）
 
-# 2) 查看节点状态与 Telnet/VNC 端口
+# 3) 查看节点状态与 Telnet/VNC 端口
 $CLI export "$SBX" --format ascii
 
-# 3) 为用户导出 MobaXterm 书签（显式传入 LAN_IP 避免多网卡猜错）
+# 4) 为任意沙箱导出 MobaXterm 书签（显式传入 LAN_IP 避免多网卡猜错）
 curl --noproxy '*' "http://127.0.0.1:18080/api/v1/sandboxes/$SBX/mobaxterm?host=$LAN_IP" -o lab.mxtsessions
 
-# 4) 导出 1000x1000 矢量 SVG 拓扑图 / 可复用 *.lab.json / 全设备配置归档包
+# 5) 导出 1000x1000 矢量 SVG 拓扑图 / 可复用 *.lab.json / 全设备配置归档包
 $CLI export "$SBX" --format svg --out topo.svg
 $CLI export "$SBX" --format lab --out my.lab.json
 $CLI export-configs "$SBX" --dir ./lab-backup
 
-# 5) 保盘停机 / 恢复 / 单节点恢复出厂 / 彻底销毁
+# 6) 保盘停机 / 恢复 / 单节点恢复出厂 / 彻底销毁
 $CLI stop "$SBX"                 # 0% CPU, 0 RAM, 保留磁盘与 state.json
 $CLI start "$SBX"                # 复用原盘重启
 $CLI node-wipe "$SBX" <NODE> --restart
