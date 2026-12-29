@@ -6,6 +6,24 @@
 
 ---
 
+## 推荐用法：直接交给你的 AI Agent 一键部署与启动
+
+本项目为 **AI-Native（原生提供 `AGENTS.md` + `skill/netrl-sandbox/` + 35 个内置 MCP 工具）**，比起手动敲一堆命令，**最省心的方式是直接克隆仓库后让你的 AI Agent（Codex / Antigravity / Cursor / OpenCode 等）按 [`AGENTS.md`](AGENTS.md) 全自动帮你检查环境、核对镜像 SHA-256、离线打补丁、拉起 `netsimd` 并导出 MobaXterm 书签**。
+
+复制下面这段话直接发给你的 AI Agent 即可：
+
+```text
+请先阅读仓库根目录的 AGENTS.md 和 scripts/images/README.md：
+1. 检查本机 KVM/QEMU/Docker/slirp4netns 环境，并从 GitHub Release 下载预编译二进制和 HCIE 补丁包（或本机编译）；
+2. 检查我放在 ./images/qemu/ 下的原版镜像目录结构和 SHA-256 哈希，如果有不兼容版本请提醒我；
+3. 运行 scripts/images/prepare_hcie.sh 离线生成 HCIE 底座镜像；
+4. 启动 netsimd，拉起 labs/hcie-t1-pod.lab.json（或 nat-cloud-starter.lab.json），并帮我导出 MobaXterm .mxtsessions 文件。
+```
+
+> 镜像长什么样、怎么命名、放哪个目录、SHA-256 怎么校验、启动参数与红线规则，全部已按 Skill 规范写在 **[`AGENTS.md`](AGENTS.md)** 中。
+
+---
+
 ## 核心特性
 
 - **多运行时统一编排**：
@@ -134,6 +152,8 @@ $CLI destroy "$SBX"
 
 ## 文档导航
 
+- **AI Agent 一键部署与启动手册（Skill 规范）**：[AGENTS.md](AGENTS.md)
+- **进阶多厂商实验 Skill（WLAN / F5 / RoCEv2 / NAC / 排障）**：[skill/netrl-sandbox/SKILL.md](skill/netrl-sandbox/SKILL.md)
 - **REST API & 35 个 MCP 工具完整手册**：[skill/netrl-sandbox/references/api_and_mcp.md](skill/netrl-sandbox/references/api_and_mcp.md)
 - **标准实验库与 `0..1000` 坐标规范**：[labs/README.md](labs/README.md)
 - **离线镜像制作与补丁解耦指南**：[scripts/images/README.md](scripts/images/README.md)
