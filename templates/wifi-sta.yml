@@ -6,7 +6,7 @@ vendor: linux
 cpulimit: 0
 icon: Desktop.png
 cpu: 1
-ram: 512
+ram: 256
 ethernet: 1
 eth_name:
   - wlan0

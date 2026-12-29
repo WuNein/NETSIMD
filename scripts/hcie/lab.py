@@ -104,12 +104,12 @@ def build_topology(include_wlan=False, wan_mode="mpls", pe_worker="local"):
         add_node(h, "alpine-host", ethernet=1)
 
     if include_wlan:
-        # AC + 2 AP share ONE unified "huaweiwlan" ensp-pod VM (16 GiB zstd zram + on-demand HugePages,
-        # ~2.5-3.2 GiB total Host PSS vs ~5.5 GiB standalone!).
+        # AC + 2 AP share ONE unified "huaweiwlan" ensp-pod VM (16 GiB zstd zram + on-demand HugePages +
+        # AP cgroup zram reclaim: ~2.5-2.7 GiB Host PSS, +227 MiB 256M wifi-sta = ~2.7-2.9 GiB total!).
         add_node("X_T1_AC1", "huaweiac", driver="ensp-pod", fast_boot=False)
         add_node("X_T1_AP1", "huaweiap", driver="ensp-pod", fast_boot=False)
         add_node("X_T2_AP1", "huaweiap", driver="ensp-pod", fast_boot=False)
-        add_node("Terminal05", "wifi-sta", driver="qemu", cpu=1, ram=512, fast_boot=False)
+        add_node("Terminal05", "wifi-sta", driver="qemu", cpu=1, ram=256, fast_boot=False)
 
     # === CAMPUS LINKS ===
     # X_T1_AGG1 <-> X_T1_Core1 (Eth-Trunk1: 4 links)

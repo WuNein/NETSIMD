@@ -152,30 +152,93 @@ def setup_zram(size_gb=16):
         print('ZRAM_SKIPPED', exc, flush=True)
 
 
-def reclaim_switch_memory(nodes_snap, target_mb=448):
-    """Gently compress cold VRPv8 boot pages into zram0 (zstd) and compact guest
-    RAM so virtio-balloon free-page-reporting returns freed pages to the host."""
+def setup_ksm():
+    """Enable Linux KSM inside the Pod VM so identical pages across co-located
+    ARM64 Fit AP QEMU processes and VRPv8 containers are deduplicated in RAM."""
+    ksm = Path('/sys/kernel/mm/ksm')
+    if not ksm.exists():
+        return
+    try:
+        for name, val in [('pages_to_scan', '200'), ('sleep_millisecs', '100'), ('run', '1')]:
+            p = ksm / name
+            if p.exists():
+                p.write_text(val + '\n')
+        print('KSM_READY', flush=True)
+    except Exception as exc:
+        print('KSM_SKIPPED', exc, flush=True)
+
+
+def node_mem_cgroup(n):
+    cdir = n.get('cgroup_dir', '')
+    if cdir and Path(cdir).exists():
+        return Path(cdir)
+    fid = n.get('full_id', '')
+    if not fid:
+        return None
+    for cand in [
+        Path(f'/sys/fs/cgroup/memory/docker/{fid}'),
+        Path(f'/sys/fs/cgroup/memory/system.slice/docker-{fid}.scope'),
+    ]:
+        if cand.exists():
+            return cand
+    return None
+
+
+def attach_ap_cgroup(alias, cname):
+    """Return (docker_full_id, custom_cgroup_dir) for an ARM64 Fit AP node so
+    stats and zstd zram cold-page reclaim work whether AP runs in Docker or bare QEMU."""
+    r = sp.run(['docker', 'inspect', '--format', '{{.Id}}', cname],
+               stdout=sp.PIPE, stderr=sp.DEVNULL, text=True)
+    fid = r.stdout.strip() if r.returncode == 0 else ''
+    if fid:
+        return fid, ''
+    cg_root = Path('/sys/fs/cgroup/memory')
+    if not cg_root.exists():
+        return '', ''
+    pids = []
+    marker_tap = f'qt_{alias}_0'
+    marker_dir = f'/{alias}/'
+    for proc in Path('/proc').iterdir():
+        if not proc.name.isdigit():
+            continue
+        try:
+            cmd = (proc / 'cmdline').read_bytes().replace(b'\x00', b' ').decode('utf-8', 'ignore')
+            if 'qemu-system' in cmd and (marker_tap in cmd or marker_dir in cmd):
+                pids.append(proc.name)
+        except Exception:
+            pass
+    if not pids:
+        return '', ''
+    cdir = cg_root / f'netsim-ap-{alias}'
+    try:
+        cdir.mkdir(exist_ok=True)
+        for pid in pids:
+            (cdir / 'cgroup.procs').write_text(pid + '\n')
+        return '', str(cdir)
+    except Exception:
+        return '', ''
+
+
+def reclaim_switch_memory(nodes_snap, target_mb=448, ap_target_mb=320):
+    """Gently compress cold VRPv8 / Fit AP boot pages into zram0 (zstd) and compact
+    guest RAM so virtio-balloon free-page-reporting returns freed pages to the host."""
     if '/dev/zram0' not in Path('/proc/swaps').read_text(errors='ignore'):
         return
     for n in nodes_snap.values():
-        fid = n.get('full_id', '')
-        if not fid:
+        cdir = node_mem_cgroup(n)
+        if not cdir:
             continue
-        for cdir in [
-            Path(f'/sys/fs/cgroup/memory/docker/{fid}'),
-            Path(f'/sys/fs/cgroup/memory/system.slice/docker-{fid}.scope'),
-        ]:
-            lim = cdir / 'memory.limit_in_bytes'
-            if not lim.exists():
-                continue
-            try:
-                orig = lim.read_text().strip()
-                lim.write_text(f'{target_mb}M\n')
-                time.sleep(0.3)
-                lim.write_text(orig + '\n')
-            except Exception:
-                pass
-            break
+        lim = cdir / 'memory.limit_in_bytes'
+        if not lim.exists():
+            continue
+        t_mb = ap_target_mb if n.get('kind') == 'ap' else target_mb
+        try:
+            orig = lim.read_text().strip()
+            lim.write_text(f'{t_mb}M\n')
+            time.sleep(0.3)
+            lim.write_text(orig + '\n')
+        except Exception:
+            pass
     try:
         os.sync()
     except Exception:
@@ -198,6 +261,7 @@ def bootstrap_pod():
     global BOOT_READY, BOOT_ERROR
     try:
         setup_zram(16)
+        setup_ksm()
         # Configure management NIC eth0 with QEMU SLIRP static IP (instant, zero DHCP wait)
         run(['ip', 'addr', 'flush', 'dev', 'eth0'], check=False)
         run(['ip', 'addr', 'add', '10.0.2.15/24', 'dev', 'eth0'], check=False)
@@ -340,26 +404,36 @@ def create_ap_node(alias, slot_idx):
         if res2.returncode != 0:
             return 500, {'error': f'vpnf startup ap failed: {res2.stdout} {res2.stderr}'}
 
+    ap_cname = f'{alias}_VPNF_QEMU'
+    ap_fid, ap_cg = attach_ap_cgroup(alias, ap_cname)
+    nobj = {
+        'alias': alias,
+        'kind': 'ap',
+        'container': ap_cname,
+        'board': 'QEMU',
+        'full_id': ap_fid,
+        'cgroup_dir': ap_cg,
+        'slot_idx': slot_idx,
+        'ap_id': ap_id,
+        'sys_mac': sys_mac,
+        'iface_map': iface_map,
+        'idx_map': idx_map,
+        'ap_bridges': [br_m, br_w],
+        'ap_taps': taps,
+        'paused': False,
+    }
     with STATE_LOCK:
-        NODES[alias] = {
-            'alias': alias,
-            'kind': 'ap',
-            'container': f'{alias}_VPNF_QEMU',
-            'board': 'QEMU',
-            'full_id': '',
-            'slot_idx': slot_idx,
-            'ap_id': ap_id,
-            'sys_mac': sys_mac,
-            'iface_map': iface_map,
-            'idx_map': idx_map,
-            'ap_bridges': [br_m, br_w],
-            'ap_taps': taps,
-            'paused': False,
-        }
+        NODES[alias] = nobj
+    # Gently compress cold ARM64 Fit AP boot pages into zstd zram once CAPWAP init completes (~75s)
+    if ap_fid or ap_cg:
+        threading.Timer(
+            75.0,
+            lambda s={alias: nobj}: (reclaim_switch_memory(s, target_mb=640, ap_target_mb=320), drop_caches()),
+        ).start()
     drop_caches()
     return 200, {
         'alias': alias,
-        'container': f'{alias}_VPNF_QEMU',
+        'container': ap_cname,
         'sys_mac': sys_mac,
         'interfaces': ext_labels,
     }
@@ -537,6 +611,12 @@ def delete_node(alias):
     with VPNF_LOCK:
         if node.get('kind') == 'ap':
             run(['/usr/local/bin/vpnf', 'stop', '-d', alias], check=False)
+            cg = node.get('cgroup_dir', '')
+            if cg:
+                try:
+                    Path(cg).rmdir()
+                except Exception:
+                    pass
             for b in node.get('ap_bridges', []):
                 run(['ip', 'link', 'del', b], check=False)
             for t in node.get('ap_taps', []):
@@ -770,14 +850,12 @@ def get_stats():
 
     for alias, n in nodes_snap.items():
         rss_mb = 0
-        for p in [
-            Path(f"/sys/fs/cgroup/memory/docker/{n['full_id']}/memory.usage_in_bytes"),
-            Path(f"/sys/fs/cgroup/memory/system.slice/docker-{n['full_id']}.scope/memory.usage_in_bytes"),
-        ]:
+        cdir = node_mem_cgroup(n)
+        if cdir:
+            p = cdir / 'memory.usage_in_bytes'
             if p.exists():
                 try:
                     rss_mb = int(p.read_text().strip()) // (1024 * 1024)
-                    break
                 except Exception:
                     pass
         node_rss[alias] = rss_mb
@@ -822,6 +900,13 @@ def get_stats():
     except Exception:
         pass
     balloon = Path('/sys/bus/virtio/drivers/virtio_balloon').exists()
+    ksm_sharing_mb = 0
+    try:
+        ps = Path('/sys/kernel/mm/ksm/pages_sharing')
+        if ps.exists():
+            ksm_sharing_mb = (int(ps.read_text().strip()) * 4096) // (1024 * 1024)
+    except Exception:
+        pass
 
     return 200, {
         'nodes_rss_mb': node_rss,
@@ -834,6 +919,7 @@ def get_stats():
         'mem_avail_mb': mem_avail_mb,
         'cached_mb': cached_mb,
         'balloon': balloon,
+        'ksm_sharing_mb': ksm_sharing_mb,
     }
 
 
@@ -1112,9 +1198,10 @@ class AgentHandler(socketserver.BaseRequestHandler):
                     snap = dict(NODES)
                 default_target = 448 if SW else (640 if P.get('type') == 'ac' else 704)
                 t_mb = int(body.get('target_mb', default_target)) if isinstance(body, dict) else default_target
-                reclaim_switch_memory(snap, target_mb=t_mb)
+                ap_mb = int(body.get('ap_target_mb', 320)) if isinstance(body, dict) else 320
+                reclaim_switch_memory(snap, target_mb=t_mb, ap_target_mb=ap_mb)
                 drop_caches()
-                send_http(conn, 200, {'status': 'ok', 'target_mb': t_mb})
+                send_http(conn, 200, {'status': 'ok', 'target_mb': t_mb, 'ap_target_mb': ap_mb})
             else:
                 send_http(conn, 404, {'error': f'unknown route {method} {path}'})
         except Exception as e:

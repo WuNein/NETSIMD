@@ -28,7 +28,7 @@
 
 - **多运行时统一编排**：
   - **独立 QEMU/KVM**（支持 Golden Booted Snapshot 亚秒级启动、0%-CPU Frozen Warm Pool、`virtio-net-pci` + 内核 `vhost-net` 零拷贝高速路径、QEMU VNC 与 OOB 端口映射）。
-  - **共享弹性 `ensp-pod`**（华为 NE8000 / S6730H-V2 / AirEngine AC+AP 共享单 KVM Pod，全系支持 `zstd zram` 冷页压缩 + 按需 HugePages + `virtio-balloon` 内存回收，支持 Golden Pod Snapshot 秒级恢复；6× NE8000 实测 6.2:1 压缩，宿主机 PSS 可压至 ~7.4–8.0 GiB，可通过 `NETSIM_NE8000_POD_MAX_MB` / `NETSIM_S6700_POD_MAX_MB` / `NETSIM_WLAN_POD_MAX_MB` 调节上限）。
+  - **共享弹性 `ensp-pod`**（华为 NE8000 / S6730H-V2 / AirEngine AC+AP 共享单 KVM Pod，全系支持 `zstd zram` 冷页压缩 + KSM + 按需 HugePages + `virtio-balloon` 内存回收，支持 Golden Pod Snapshot 秒级恢复；6× NE8000 实测 ~7.4–8.0 GiB PSS，AC+2×AP+STA 全套 WLAN 实测仅 ~2.7–2.9 GiB PSS，可通过 `NETSIM_NE8000_POD_MAX_MB` / `NETSIM_S6700_POD_MAX_MB` / `NETSIM_WLAN_POD_MAX_MB` 调节上限）。
   - **轻量验证容器**（Alpine / Ubuntu Docker 容器通过静态 `netsim-nic-agent` 接入用户态 PatchPanel，200ms 拉起）。
   - **硬件桥接与跨主机联邦**：支持 `tap_bridge`（直连宿主机 Mellanox ConnectX-4 Lx SR-IOV VF 跑真实硬件 `mlx5_ib` RoCEv2）、`remote_udp`（跨主机 L2-over-UDP 自动隧道调度）、以及无 Root `nat_cloud`（基于 `slirp4netns --netns-type=tapfd`，自带 DHCP/DNS/NAT 与热更新端口映射）。
 - **零重启热插拔与可观测数据面**：
