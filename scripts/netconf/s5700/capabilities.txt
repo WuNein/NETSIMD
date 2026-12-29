@@ -1,0 +1,15 @@
+sysname X_T1_AGG1
+[X_T1_AGG1]
+netconf
+           ^
+Error: Unrecognized command found at '^' position.
+[X_T1_AGG1]
+snetconf server enable
+           ^
+Error: Unrecognized command found at '^' position.
+[X_T1_AGG1]
+ssh user netconf service-type ?
+  all      Set all service type
+  sftp     Set SFTP service type
+  stelnet  Set Stelnet service type
+

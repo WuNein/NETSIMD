@@ -1,0 +1,16 @@
+# community / vtsmart-18.4.5
+---
+type: qemu
+name: vSmart
+description: Viptela vSmart
+vendor: linux
+icon: SDWAN-2D-Controller-S.svg
+cpu: 2
+ram: 2048
+ethernet: 2
+eth_format: eth{0}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=pc,accel=kvm -cpu host -vga std -usbdevice tablet -boot order=dc -cpu host

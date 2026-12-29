@@ -1,0 +1,16 @@
+# community / h3cvacg1k-imw110-E6453P06
+---
+type: qemu
+name: H3CvACG
+description: H3C vACG1000
+vendor: h3c_comware
+icon: h3cvfw1k.png
+cpu: 2
+ram: 4096
+ethernet: 2
+eth_format: ge{0}
+console: vnc
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -vga std  -rtc base=utc -cpu host

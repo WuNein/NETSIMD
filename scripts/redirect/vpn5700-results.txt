@@ -1,0 +1,128 @@
+<Huawei> 
+<Huawei>
+<Huawei>display ip vpn-instance verbose
+ Total VPN-Instances configured : 2
+
+ VPN-Instance Name and ID : Employee, 1
+  Interfaces : Vlanif51, 
+               Vlanif52, 
+               Vlanif53, 
+               Vlanif54, 
+               Vlanif55, 
+               Vlanif60, 
+               Vlanif208, 
+               Vlanif209, 
+               LoopBack1
+ Address family ipv4
+  Create date : 2026-12-12 07:47:17-08:00
+  Up time : 0 days, 00 hours, 00 minutes and 27 seconds
+  Route Distinguisher : 65001:1
+  Log Interval : 5
+
+ VPN-Instance Name and ID : Guest, 2
+  Interfaces : Vlanif101, 
+               Vlanif102, 
+               Vlanif103, 
+               Vlanif104, 
+               Vlanif105, 
+               LoopBack2
+ Address family ipv4
+  ---- More ----                                            Create date : 2026-12-12 07:47:17-08:00
+  Up time : 0 days, 00 hours, 00 minutes and 27 seconds
+  Route Distinguisher : 65001:2
+  Log Interval : 5
+
+<Huawei>
+<Huawei>display current-configuration interface Vlanif204
+#
+interface Vlanif204
+ ip address 10.1.200.13 255.255.255.252
+#
+return
+<Huawei>display current-configuration interface Vlanif203
+#
+interface Vlanif203
+ ip address 10.1.200.17 255.255.255.252
+#
+return
+<Huawei>
+<Huawei>dis ip routing-table 10.1.200.14
+Route Flags: R - relay, D - download to fib
+------------------------------------------------------------------------------
+Routing Table : Public
+Summary Count : 1
+Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface
+
+    10.1.200.12/30  Direct  0    0           D   10.1.200.13     Vlanif204
+
+<Huawei>dis ip routing-table 10.1.60.1
+Route Flags: R - relay, D - download to fib
+------------------------------------------------------------------------------
+Routing Table : Public
+Summary Count : 1
+Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface
+
+      10.1.60.0/24  Static  60   0          RD   10.1.200.2      Vlanif201
+
+<Huawei>
+<Huawei>display current-configuration interface GigabitEthernet0/0/3
+#
+interface GigabitEthernet0/0/3
+ port link-type access
+ port default vlan 203
+ stp edged-port enable
+ traffic-redirect inbound acl 3000 ip-nexthop 10.1.200.14
+#
+return
+<Huawei>
+normal
+15:50:07.605000 02:f3:bb:47:0b:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56335, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.51.1: ICMP echo reply, id 3688, seq 1, length 64
+15:50:07.920876 02:f3:bb:47:0b:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56335, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.52.1: ICMP echo reply, id 8816, seq 1, length 64
+15:50:08.219326 02:f3:bb:47:0b:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56361, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.53.1: ICMP echo reply, id 5328, seq 1, length 64
+15:50:08.507479 02:f3:bb:47:0b:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56355, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.54.1: ICMP echo reply, id 8472, seq 1, length 64
+15:50:08.819204 02:f3:bb:47:0b:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56339, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.55.1: ICMP echo reply, id 3704, seq 1, length 64
+15:50:09.133670 4c:1f:cc:d8:49:76 > 02:f3:bb:47:0b:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56333, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.56.1 > 10.1.60.1: ICMP echo request, id 6856, seq 1, length 64
+15:50:09.134580 02:f3:bb:47:0b:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56333, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.56.1: ICMP echo reply, id 6856, seq 1, length 64
+redirect
+15:50:07.604443 4c:1f:cc:d8:49:76 > 02:f3:bb:47:0b:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56335, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.51.1 > 10.1.60.1: ICMP echo request, id 3688, seq 1, length 64
+15:50:07.920281 4c:1f:cc:d8:49:76 > 02:f3:bb:47:0b:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56335, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.52.1 > 10.1.60.1: ICMP echo request, id 8816, seq 1, length 64
+15:50:08.215199 4c:1f:cc:d8:49:76 > 02:f3:bb:47:0b:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56361, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.53.1 > 10.1.60.1: ICMP echo request, id 5328, seq 1, length 64
+15:50:08.506915 4c:1f:cc:d8:49:76 > 02:f3:bb:47:0b:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56355, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.54.1 > 10.1.60.1: ICMP echo request, id 8472, seq 1, length 64
+15:50:08.818443 4c:1f:cc:d8:49:76 > 02:f3:bb:47:0b:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56339, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.55.1 > 10.1.60.1: ICMP echo request, id 3704, seq 1, length 64
+input
+15:50:07.599563 02:74:b0:32:1a:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56335, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.51.1 > 10.1.60.1: ICMP echo request, id 3688, seq 1, length 64
+15:50:07.605838 4c:1f:cc:d8:49:76 > 02:74:b0:32:1a:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56335, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.51.1: ICMP echo reply, id 3688, seq 1, length 64
+15:50:07.901568 02:74:b0:32:1a:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56335, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.52.1 > 10.1.60.1: ICMP echo request, id 8816, seq 1, length 64
+15:50:07.921843 4c:1f:cc:d8:49:76 > 02:74:b0:32:1a:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56335, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.52.1: ICMP echo reply, id 8816, seq 1, length 64
+15:50:08.202727 02:74:b0:32:1a:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56361, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.53.1 > 10.1.60.1: ICMP echo request, id 5328, seq 1, length 64
+15:50:08.236477 4c:1f:cc:d8:49:76 > 02:74:b0:32:1a:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56361, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.53.1: ICMP echo reply, id 5328, seq 1, length 64
+15:50:08.506222 02:74:b0:32:1a:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56355, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.54.1 > 10.1.60.1: ICMP echo request, id 8472, seq 1, length 64
+15:50:08.527877 4c:1f:cc:d8:49:76 > 02:74:b0:32:1a:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56355, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.54.1: ICMP echo reply, id 8472, seq 1, length 64
+15:50:08.814045 02:74:b0:32:1a:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56339, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.55.1 > 10.1.60.1: ICMP echo request, id 3704, seq 1, length 64
+15:50:08.839798 4c:1f:cc:d8:49:76 > 02:74:b0:32:1a:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56339, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.55.1: ICMP echo reply, id 3704, seq 1, length 64
+15:50:09.115575 02:74:b0:32:1a:02 > 4c:1f:cc:d8:49:76, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 255, id 56333, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.56.1 > 10.1.60.1: ICMP echo request, id 6856, seq 1, length 64
+15:50:09.154703 4c:1f:cc:d8:49:76 > 02:74:b0:32:1a:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 254, id 56333, offset 0, flags [none], proto ICMP (1), length 84)
+    10.1.60.1 > 10.1.56.1: ICMP echo reply, id 6856, seq 1, length 64

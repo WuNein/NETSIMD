@@ -1,0 +1,122 @@
+{
+  "name": "RoCEv2-SONiC-EVPN-VXLAN-Vhost-FastPath",
+  "description": "Zero-copy virtio-net-pci + kernel vhost-net fast-path edition (up to 7.84 Gbps mlx5_ib RoCEv2 over VXLAN; requires hw_setup.sh up)",
+  "annotations": [
+    {
+      "id": "zone-spine",
+      "type": "box",
+      "text": "Spine Layer (virtio-net-pci, AS 65000)",
+      "x": 110,
+      "y": 95,
+      "width": 780,
+      "height": 195,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "zone-leaf",
+      "type": "box",
+      "text": "Leaf Layer (virtio-net-pci + kernel vhost_taps -> zctap101..104)",
+      "x": 110,
+      "y": 420,
+      "width": 780,
+      "height": 205,
+      "color": "#10b981"
+    },
+    {
+      "id": "note-vhost",
+      "type": "text",
+      "text": "Downlinks Ethernet8/Ethernet12 bind directly to host TAPs via kernel vhost-net (MTU 9000)",
+      "x": 140,
+      "y": 720,
+      "color": "#94a3b8"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Spine1",
+      "name": "Spine1",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 3072,
+      "ethernet": 5,
+      "nic_model": "virtio-net-pci",
+      "fast_boot": false,
+      "ui": { "x": 320, "y": 200, "icon": "switch", "group": "spine" }
+    },
+    {
+      "id": "Spine2",
+      "name": "Spine2",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 3072,
+      "ethernet": 5,
+      "nic_model": "virtio-net-pci",
+      "fast_boot": false,
+      "ui": { "x": 680, "y": 200, "icon": "switch", "group": "spine" }
+    },
+    {
+      "id": "Leaf1",
+      "name": "Leaf1",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 3072,
+      "ethernet": 5,
+      "nic_model": "virtio-net-pci",
+      "vhost_taps": {
+        "Ethernet8": "zctap101",
+        "Ethernet12": "zctap102"
+      },
+      "fast_boot": false,
+      "ui": { "x": 320, "y": 530, "icon": "switch", "group": "leaf" }
+    },
+    {
+      "id": "Leaf2",
+      "name": "Leaf2",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 3072,
+      "ethernet": 5,
+      "nic_model": "virtio-net-pci",
+      "vhost_taps": {
+        "Ethernet8": "zctap103",
+        "Ethernet12": "zctap104"
+      },
+      "fast_boot": false,
+      "ui": { "x": 680, "y": 530, "icon": "switch", "group": "leaf" }
+    }
+  ],
+  "links": [
+    {
+      "id": "l-s1-l1",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Spine1", "interface": "Ethernet0" },
+        { "node_id": "Leaf1", "interface": "Ethernet0" }
+      ]
+    },
+    {
+      "id": "l-s1-l2",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Spine1", "interface": "Ethernet4" },
+        { "node_id": "Leaf2", "interface": "Ethernet0" }
+      ]
+    },
+    {
+      "id": "l-s2-l1",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Spine2", "interface": "Ethernet0" },
+        { "node_id": "Leaf1", "interface": "Ethernet4" }
+      ]
+    },
+    {
+      "id": "l-s2-l2",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Spine2", "interface": "Ethernet4" },
+        { "node_id": "Leaf2", "interface": "Ethernet4" }
+      ]
+    }
+  ]
+}

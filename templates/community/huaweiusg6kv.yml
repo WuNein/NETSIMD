@@ -1,0 +1,15 @@
+# community / huaweiusg6kv-5.1.7-2018
+---
+type: qemu
+name: HUSG6000v
+description: Huawei USG6000v
+vendor: huawei_vrp5
+icon: Firewall-2D-Generic-S.svg
+cpu: 2
+ram: 4096
+ethernet: 6
+console: telnet
+qemu_arch: x86_64
+qemu_version: 4.1.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd

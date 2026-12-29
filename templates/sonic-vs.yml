@@ -1,0 +1,25 @@
+---
+type: qemu
+name: SONiC-VS
+description: "Open-Source SONiC Virtual Switch (202511, FRR + Redis StateDB + EVPN-VXLAN + BGP)。虚拟数据中心交换实验。使用 FRR 和 Redis StateDB，等待服务初始化后再验证路由。"
+vendor: linux
+cpulimit: 0
+icon: Switch-2D-L3-Generic-S.svg
+cpu: 2
+ram: 4096
+ethernet: 8
+eth_name:
+  - eth0
+  - Ethernet0
+  - Ethernet4
+  - Ethernet8
+  - Ethernet12
+  - Ethernet16
+  - Ethernet20
+  - Ethernet24
+console: telnet
+qemu_arch: x86_64
+qemu_version: 8.2.1
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc -cpu host
+...

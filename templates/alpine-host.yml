@@ -1,0 +1,11 @@
+---
+type: container
+name: AlpineHost
+description: "Lightweight Alpine Linux verification host (ping/ip/socat/nc)。轻量连通性测试，使用 exec 控制台运行 ping、ip、socat 和 nc。"
+vendor: linux
+cpu: 1
+ram: 64
+ethernet: 4
+eth_format: eth{0}
+console: exec
+docker_image: m.daocloud.io/docker.io/alpine/socat:latest

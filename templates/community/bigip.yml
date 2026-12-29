@@ -1,0 +1,15 @@
+# community / bigip-15.1.10.6-0.0.6_BAM3.1
+---
+type: qemu
+name: BIGIP
+description: F5 BIG-IP LTM VE
+vendor: linux
+icon: Misc-2D-F5-BIG-IP-S.svg
+cpu: 2
+ram: 4096
+ethernet: 4
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: '-machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -nodefaults -display none -vga std -rtc base=utc '

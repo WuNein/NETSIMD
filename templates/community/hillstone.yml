@@ -1,0 +1,15 @@
+# community / hillstone-sg6000-CloudEdge-5.5R11P3-v6
+---
+type: qemu
+name: HillStone
+description: HillStone SG6000
+vendor: linux
+icon: hillstone.png
+cpu: 2
+ram: 4096
+ethernet: 8
+eth_format: e{0}/{0-99}
+console: telnet
+qemu_arch: x86_64
+qemu_nic: e1000
+qemu_options: -machine type=pc-1.0,accel=kvm -serial mon:stdio -nographic -display none -nodefconfig -rtc base=utc -boot order=d

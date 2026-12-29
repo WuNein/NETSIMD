@@ -1,0 +1,44 @@
+{
+  "name": "usg6000v-pair",
+  "description": "Huawei USG6000V dual-firewall HA / IPsec / security-policy verification pair",
+  "annotations": [
+    {
+      "id": "zone-fw",
+      "type": "box",
+      "text": "Huawei USG6000V Security Pair",
+      "x": 140,
+      "y": 320,
+      "width": 720,
+      "height": 280,
+      "color": "#ef4444"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "FW1",
+      "name": "FW1",
+      "template": "x-usg6000v",
+      "driver": "qemu",
+      "worker": "local",
+      "ui": { "x": 310, "y": 470, "icon": "firewall", "group": "security" }
+    },
+    {
+      "id": "FW2",
+      "name": "FW2",
+      "template": "x-usg6000v",
+      "driver": "qemu",
+      "worker": "local",
+      "ui": { "x": 690, "y": 470, "icon": "firewall", "group": "security" }
+    }
+  ],
+  "links": [
+    {
+      "id": "pair",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "FW1", "interface": "GE1/0/0" },
+        { "node_id": "FW2", "interface": "GE1/0/0" }
+      ]
+    }
+  ]
+}

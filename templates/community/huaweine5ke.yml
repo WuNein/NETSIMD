@@ -1,0 +1,19 @@
+# community / huaweine5ke-V800R011C00SPC607B607-EmulatedLab-v4
+---
+type: qemu
+name: NE5000E-NE
+description: Huawei NetEngine 5000E
+vendor: huawei_vrp8
+icon: ne5000e.png
+cpu: 2
+ram: 2048
+ethernet: 12
+eth_name:
+- LoopBack2147483647
+- NULL0
+eth_format: Ethernet1/0/{0}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=q35,accel=kvm -serial mon:stdio -nographic -nodefaults -rtc base=utc -cpu host

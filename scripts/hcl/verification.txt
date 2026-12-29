@@ -1,0 +1,52 @@
+56 bytes from 10.36.58.2: icmp_seq=0 ttl=255 time=1.453 ms
+56 bytes from 10.36.58.2: icmp_seq=1 ttl=255 time=0.902 ms
+56 bytes from 10.36.58.2: icmp_seq=2 ttl=255 time=0.990 ms
+56 bytes from 10.36.58.2: icmp_seq=3 ttl=255 time=0.892 ms
+56 bytes from 10.36.58.2: icmp_seq=4 ttl=255 time=0.957 ms
+
+--- Ping statistics for 10.36.58.2 ---
+5 packet(s) transmitted, 5 packet(s) received, 0.0% packet loss
+round-trip min/avg/max/std-dev = 0.892/1.039/1.453/0.210 ms
+<H3C>%Dec 13 04:14:15:747 2026 H3C PING/6/PING_STATISTICS: Ping statistics for 10.36.58.2: 5 packet(s) transmitted, 5 packet(s) received, 0.0% packet loss, round-trip min/avg/max/std-dev = 0.892/1.039/1.453/0.210 ms.
+
+<H3C>dis arp
+  Type: S-Static   D-Dynamic   O-Openflow   R-Rule   M-Multiport  I-Invalid
+IP address      MAC address    VLAN/VSI name Interface/Link ID        Aging Type
+10.36.58.2      5254-0000-000e --            GE0/0                    20    D   
+<H3C>
+56 bytes from 10.36.58.1: icmp_seq=0 ttl=255 time=0.730 ms
+56 bytes from 10.36.58.1: icmp_seq=1 ttl=255 time=0.868 ms
+56 bytes from 10.36.58.1: icmp_seq=2 ttl=255 time=0.812 ms
+56 bytes from 10.36.58.1: icmp_seq=3 ttl=255 time=0.802 ms
+56 bytes from 10.36.58.1: icmp_seq=4 ttl=255 time=0.756 ms
+
+--- Ping statistics for 10.36.58.1 ---
+5 packet(s) transmitted, 5 packet(s) received, 0.0% packet loss
+round-trip min/avg/max/std-dev = 0.730/0.794/0.868/0.048 ms
+<H3C>%Dec 13 04:14:15:979 2026 H3C PING/6/PING_STATISTICS: Ping statistics for 10.36.58.1: 5 packet(s) transmitted, 5 packet(s) received, 0.0% packet loss, round-trip min/avg/max/std-dev = 0.730/0.794/0.868/0.048 ms.
+
+<H3C>dis arp
+  Type: S-Static   D-Dynamic   O-Openflow   R-Rule   M-Multiport  I-Invalid
+IP address       MAC address    SVLAN/VSI Interface/Link ID        Aging Type  
+10.36.58.1       5254-0000-000f 1         GE1/0/1                  20    D     
+<H3C>
+12:14:16.395390 IP 10.36.58.1 > 10.36.58.2: ICMP echo request, id 242, seq 0, length 64
+12:14:16.395827 IP 10.36.58.2 > 10.36.58.1: ICMP echo reply, id 242, seq 0, length 64
+12:14:16.597028 IP 10.36.58.1 > 10.36.58.2: ICMP echo request, id 242, seq 1, length 64
+12:14:16.597488 IP 10.36.58.2 > 10.36.58.1: ICMP echo reply, id 242, seq 1, length 64
+12:14:16.798088 IP 10.36.58.1 > 10.36.58.2: ICMP echo request, id 242, seq 2, length 64
+12:14:16.798606 IP 10.36.58.2 > 10.36.58.1: ICMP echo reply, id 242, seq 2, length 64
+12:14:16.835325 IP 10.36.58.2 > 10.36.58.1: ICMP echo request, id 218, seq 0, length 64
+12:14:16.835622 IP 10.36.58.1 > 10.36.58.2: ICMP echo reply, id 218, seq 0, length 64
+12:14:16.999222 IP 10.36.58.1 > 10.36.58.2: ICMP echo request, id 242, seq 3, length 64
+12:14:16.999741 IP 10.36.58.2 > 10.36.58.1: ICMP echo reply, id 242, seq 3, length 64
+12:14:17.038486 IP 10.36.58.2 > 10.36.58.1: ICMP echo request, id 218, seq 1, length 64
+12:14:17.038862 IP 10.36.58.1 > 10.36.58.2: ICMP echo reply, id 218, seq 1, length 64
+12:14:17.200323 IP 10.36.58.1 > 10.36.58.2: ICMP echo request, id 242, seq 4, length 64
+12:14:17.200836 IP 10.36.58.2 > 10.36.58.1: ICMP echo reply, id 242, seq 4, length 64
+12:14:17.242474 IP 10.36.58.2 > 10.36.58.1: ICMP echo request, id 218, seq 2, length 64
+12:14:17.242843 IP 10.36.58.1 > 10.36.58.2: ICMP echo reply, id 218, seq 2, length 64
+12:14:17.446361 IP 10.36.58.2 > 10.36.58.1: ICMP echo request, id 218, seq 3, length 64
+12:14:17.446707 IP 10.36.58.1 > 10.36.58.2: ICMP echo reply, id 218, seq 3, length 64
+12:14:17.650388 IP 10.36.58.2 > 10.36.58.1: ICMP echo request, id 218, seq 4, length 64
+12:14:17.650688 IP 10.36.58.1 > 10.36.58.2: ICMP echo reply, id 218, seq 4, length 64

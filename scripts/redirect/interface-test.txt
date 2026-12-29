@@ -1,0 +1,80 @@
+interface GE1/0/3
+[X_T1_Core-GE1/0/3]
+traffic?
+  traffic-filter                          traffic-policy
+[X_T1_Core-GE1/0/3]traffic
+traffic ?
+                   ^
+Error: Ambiguous command found at '^' position.
+[X_T1_Core-GE1/0/3]traffic
+traffic-redirect inbound acl 3000 ip-nethop 10.1.200.14
+                   ^
+Error: Unrecognized command found at '^' position.
+[X_T1_Core-GE1/0/3]
+traffic-redirect inbound acl 3000 ip-nexthop 10.1.200.14
+                   ^
+Error: Unrecognized command found at '^' position.
+[X_T1_Core-GE1/0/3]
+display this
+#
+interface GE1/0/3
+ undo portswitch
+ ip address 10.1.200.17 255.255.255.252
+#
+return
+[X_T1_Core-GE1/0/3]
+quit
+[X_T1_Core]
+interface GE1/0/5
+[X_T1_Core-GE1/0/5]
+traffic?
+  traffic-filter                          traffic-policy
+[X_T1_Core-GE1/0/5]traffic
+traffic-redirect inbound acl 3000 ip-nexthop 10.1.200.14
+                   ^
+Error: Unrecognized command found at '^' position.
+[X_T1_Core-GE1/0/5]
+return
+<X_T1_Core>
+display version | include V600
+Huawei YunShan OS
+Version 1.25.1.1 (S6700 V600R025C10SPC500)
+Copyright (C) 2021-2026 Huawei Technologies Co., Ltd.
+HUAWEI LSW uptime is 0 day, 0 hour, 2 minutes
+<X_T1_Core>
+
+display acl 3000
+Advanced ACL 3000, 5 rules
+ACL's step is 5
+ rule 5 permit ip source 10.1.51.0 0.0.0.255 destination 10.1.60.0 0.0.0.255 (0 times matched)
+ rule 10 permit ip source 10.1.52.0 0.0.0.255 destination 10.1.60.0 0.0.0.255 (0 times matched)
+ rule 15 permit ip source 10.1.53.0 0.0.0.255 destination 10.1.60.0 0.0.0.255 (0 times matched)
+ rule 20 permit ip source 10.1.54.0 0.0.0.255 destination 10.1.60.0 0.0.0.255 (0 times matched)
+ rule 25 permit ip source 10.1.55.0 0.0.0.255 destination 10.1.60.0 0.0.0.255 (0 times matched)
+<X_T1_Core>
+system-view
+Enter system view, return user view with return command.
+[X_T1_Core]
+interface GE1/0/3
+[X_T1_Core-GE1/0/3]
+redirect?
+                   ^
+Error: Unrecognized command found at '^' position.
+[X_T1_Core-GE1/0/3]redirect
+traffic-filter inbound ?
+  acl  Specify ACL to match
+
+[X_T1_Core-GE1/0/3]traffic-filter inbound
+quit
+[X_T1_Core]
+interface Vlanif1
+[X_T1_Core-Vlanif1]
+traffic?
+  traffic-filter                          traffic-policy
+[X_T1_Core-Vlanif1]traffic
+traffic-redirect inbound acl 3000 ip-nexthop 10.1.200.14
+                   ^
+Error: Unrecognized command found at '^' position.
+[X_T1_Core-Vlanif1]
+return
+<X_T1_Core>

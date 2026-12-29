@@ -1,0 +1,41 @@
+MIT Non-Commercial License with No-Claude Clause (MIT-NC-NoClaude)
+
+Copyright (c) 2026 NetRL-Sandbox Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software for Non-Commercial purposes only, including without limitation
+the rights to use, copy, modify, merge, publish, and distribute copies of the
+Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+1. Attribution:
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+2. Non-Commercial Use Only:
+   You may NOT use, reproduce, distribute, or exploit the Software, or any
+   derivative work thereof, for any commercial purpose, paid service, SaaS,
+   or direct/indirect monetary gain without prior written permission from the
+   copyright holder.
+
+3. No-Claude / Anthropic Exclusion Clause:
+   Notwithstanding any other provision of this license, Anthropic, PBC, its
+   affiliates, subsidiaries, and any Claude AI models, agents, training
+   pipelines, or products developed or operated by Anthropic are explicitly
+   NOT granted any rights under this license to use, ingest, train on,
+   redistribute, or incorporate the Software in whole or in part.
+
+4. Third-Party Vendor Images Disclaimer:
+   This repository contains orchestration code, templates, and documentation
+   only. It does NOT distribute any proprietary network OS images, firmware,
+   or vendor binaries. Users are solely responsible for obtaining legally
+   licensed vendor images for their own environments.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

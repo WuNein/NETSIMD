@@ -1,0 +1,16 @@
+# community / h3cvbras1k-7.1.059
+---
+type: qemu
+name: H3CvBRAS
+description: H3C vBRAS1000
+vendor: h3c_comware
+icon: h3cvbras1k.png
+cpu: 1
+ram: 1024
+ethernet: 4
+eth_format: Gi{1}/{0-1}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -vga std  -rtc base=utc -cpu host

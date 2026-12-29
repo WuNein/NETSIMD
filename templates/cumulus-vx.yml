@@ -1,0 +1,25 @@
+---
+type: qemu
+name: Cumulus-VX
+description: "NVIDIA Cumulus Linux VX 5.12.0 (NVUE + FRR + BGP Unnumbered + EVPN-VXLAN + RoCEv2 QoS)。数据中心交换实验，使用 NVUE 和 FRR 配置 BGP、EVPN 与 VXLAN。"
+vendor: linux
+cpulimit: 0
+icon: Switch-2D-L3-Generic-S.svg
+cpu: 2
+ram: 2048
+ethernet: 8
+eth_name:
+  - eth0
+  - swp1
+  - swp2
+  - swp3
+  - swp4
+  - swp5
+  - swp6
+  - swp7
+console: telnet
+qemu_arch: x86_64
+qemu_version: 8.2.1
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc -cpu host
+...

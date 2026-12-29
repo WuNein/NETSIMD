@@ -1,0 +1,16 @@
+# community / h3cvac1k-7.1.064-R5482
+---
+type: qemu
+name: H3CvAC
+description: H3C vAC1000
+vendor: h3c_comware
+icon: h3cvac1k.png
+cpu: 1
+ram: 2048
+ethernet: 8
+eth_format: GE{1}/{0-1}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -vga std  -rtc base=utc -cpu host

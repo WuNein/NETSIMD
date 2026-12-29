@@ -1,0 +1,16 @@
+# community / newvpc-1.0
+---
+type: qemu
+name: VPC
+description: New VPC
+vendor: linux
+icon: Desktop.png
+cpu: 1
+ram: 128
+ethernet: 1
+eth_format: eth{0}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc

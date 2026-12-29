@@ -1,0 +1,13 @@
+{
+  "name": "usg-pair",
+  "nodes": [
+    {"id": "FW1", "template": "x-usg6000v", "driver": "qemu", "worker": "local"},
+    {"id": "FW2", "template": "x-usg6000v", "driver": "qemu", "worker": "local"}
+  ],
+  "links": [
+    {"id": "pair", "endpoints": [
+      {"node_id": "FW1", "interface": "GE1/0/0"},
+      {"node_id": "FW2", "interface": "GE1/0/0"}
+    ]}
+  ]
+}

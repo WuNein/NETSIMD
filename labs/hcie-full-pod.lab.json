@@ -1,0 +1,1148 @@
+{
+  "name": "HCIE-full-pod",
+  "description": "Full HCIE Datacom Lab (31 nodes, 52 links): MPLS WAN + Dual Export AR2220 + USG6000V + S5700 Core + AirEngine AC/AP + 6x S6730H-V2 + Servers & Wi-Fi STA",
+  "annotations": [
+    {
+      "id": "zone-wan",
+      "type": "box",
+      "text": "WAN MPLS Backbone, ISP & Remote Branches (Y/Z)",
+      "x": 30,
+      "y": 70,
+      "width": 940,
+      "height": 210,
+      "color": "#f59e0b"
+    },
+    {
+      "id": "zone-export",
+      "type": "box",
+      "text": "Campus Export, Core, USG6000V Firewall & Server Farm",
+      "x": 30,
+      "y": 295,
+      "width": 940,
+      "height": 230,
+      "color": "#ef4444"
+    },
+    {
+      "id": "zone-t1",
+      "type": "box",
+      "text": "T1 Campus (S6730H-V2 + AP1 + Wired 802.1X)",
+      "x": 30,
+      "y": 560,
+      "width": 445,
+      "height": 400,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "zone-t2",
+      "type": "box",
+      "text": "T2 Campus (S6730H-V2 + AP2 + Wired Terminal)",
+      "x": 525,
+      "y": 560,
+      "width": 445,
+      "height": 400,
+      "color": "#14b8a6"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "X_T1_AP1",
+      "name": "X_T1_AP1",
+      "worker": "local",
+      "template": "huaweiap",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 125,
+        "y": 905,
+        "icon": "ap",
+        "group": "t1"
+      }
+    },
+    {
+      "id": "X_T2_AP1",
+      "name": "X_T2_AP1",
+      "worker": "local",
+      "template": "huaweiap",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 875,
+        "y": 905,
+        "icon": "ap",
+        "group": "t2"
+      }
+    },
+    {
+      "id": "terminal01",
+      "name": "terminal01",
+      "worker": "local",
+      "template": "alpine-host",
+      "ui": {
+        "x": 340,
+        "y": 905,
+        "icon": "host",
+        "group": "t1"
+      }
+    },
+    {
+      "id": "Terminal02",
+      "name": "Terminal02",
+      "worker": "local",
+      "template": "alpine-host",
+      "ui": {
+        "x": 660,
+        "y": 905,
+        "icon": "host",
+        "group": "t2"
+      }
+    },
+    {
+      "id": "Z_Export1",
+      "name": "Z_Export1",
+      "worker": "local",
+      "template": "huaweiar2200",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 870,
+        "y": 230,
+        "icon": "router",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "Terminal05",
+      "name": "Terminal05",
+      "worker": "local",
+      "template": "wifi-sta",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 500,
+        "y": 905,
+        "icon": "wifi",
+        "group": "wlan"
+      }
+    },
+    {
+      "id": "60.99",
+      "name": "60.99",
+      "worker": "local",
+      "template": "alpine-host",
+      "ui": {
+        "x": 655,
+        "y": 470,
+        "icon": "server",
+        "group": "servers"
+      }
+    },
+    {
+      "id": "60.100",
+      "name": "60.100",
+      "worker": "local",
+      "template": "alpine-host",
+      "ui": {
+        "x": 780,
+        "y": 470,
+        "icon": "server",
+        "group": "servers"
+      }
+    },
+    {
+      "id": "60.101",
+      "name": "60.101",
+      "worker": "local",
+      "template": "alpine-host",
+      "ui": {
+        "x": 905,
+        "y": 470,
+        "icon": "server",
+        "group": "servers"
+      }
+    },
+    {
+      "id": "Server_switch",
+      "name": "Server_switch",
+      "worker": "local",
+      "template": "huaweis5700",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 740,
+        "y": 355,
+        "icon": "switch",
+        "group": "servers"
+      }
+    },
+    {
+      "id": "X_T1_AC1",
+      "name": "X_T1_AC1",
+      "worker": "local",
+      "template": "huaweiac",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 160,
+        "y": 470,
+        "icon": "ac",
+        "group": "wlan"
+      }
+    },
+    {
+      "id": "X_T1_Export1",
+      "name": "X_T1_Export1",
+      "worker": "local",
+      "template": "x-ar2220-full",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 215,
+        "y": 355,
+        "icon": "router",
+        "group": "export"
+      }
+    },
+    {
+      "id": "Client1",
+      "name": "Client1",
+      "worker": "local",
+      "template": "alpine-host",
+      "ui": {
+        "x": 85,
+        "y": 130,
+        "icon": "host",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "ISP2",
+      "name": "ISP2",
+      "worker": "local",
+      "template": "huaweis5700",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 215,
+        "y": 130,
+        "icon": "switch",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "ISP1",
+      "name": "ISP1",
+      "worker": "local",
+      "template": "huaweis5700",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 345,
+        "y": 130,
+        "icon": "switch",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "X_PE1",
+      "name": "X_PE1",
+      "worker": "local",
+      "template": "huaweiar2200",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 480,
+        "y": 130,
+        "icon": "router",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "X_PE2",
+      "name": "X_PE2",
+      "worker": "local",
+      "template": "huaweiar2200",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 610,
+        "y": 130,
+        "icon": "router",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "Y_PE1",
+      "name": "Y_PE1",
+      "worker": "local",
+      "template": "huaweiar2200",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 740,
+        "y": 130,
+        "icon": "router",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "Z_PE2",
+      "name": "Z_PE2",
+      "worker": "local",
+      "template": "huaweiar2200",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 740,
+        "y": 230,
+        "icon": "router",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "Z_PE1",
+      "name": "Z_PE1",
+      "worker": "local",
+      "template": "huaweiar2200",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 610,
+        "y": 230,
+        "icon": "router",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "Y_PE2",
+      "name": "Y_PE2",
+      "worker": "local",
+      "template": "huaweiar2200",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 870,
+        "y": 130,
+        "icon": "router",
+        "group": "wan"
+      }
+    },
+    {
+      "id": "X_T1_ACC1",
+      "name": "X_T1_ACC1",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 150,
+        "y": 775,
+        "icon": "switch",
+        "group": "t1"
+      }
+    },
+    {
+      "id": "X_T1_ACC2",
+      "name": "X_T1_ACC2",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 365,
+        "y": 775,
+        "icon": "switch",
+        "group": "t1"
+      }
+    },
+    {
+      "id": "X_T1_AGG1",
+      "name": "X_T1_AGG1",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 260,
+        "y": 635,
+        "icon": "switch",
+        "group": "t1"
+      }
+    },
+    {
+      "id": "X_T2_ACC1",
+      "name": "X_T2_ACC1",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 635,
+        "y": 775,
+        "icon": "switch",
+        "group": "t2"
+      }
+    },
+    {
+      "id": "X_T2_ACC2",
+      "name": "X_T2_ACC2",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 850,
+        "y": 775,
+        "icon": "switch",
+        "group": "t2"
+      }
+    },
+    {
+      "id": "X_T2_AGG1",
+      "name": "X_T2_AGG1",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 740,
+        "y": 635,
+        "icon": "switch",
+        "group": "t2"
+      }
+    },
+    {
+      "id": "X_T1_Core1",
+      "name": "X_T1_Core1",
+      "worker": "local",
+      "template": "x-s5700-redirect",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 375,
+        "y": 470,
+        "icon": "switch",
+        "group": "core"
+      }
+    },
+    {
+      "id": "X_T1_FW1",
+      "name": "X_T1_FW1",
+      "worker": "local",
+      "template": "x-usg6000v",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 545,
+        "y": 355,
+        "icon": "firewall",
+        "group": "security"
+      }
+    },
+    {
+      "id": "X_T1_Export2",
+      "name": "X_T1_Export2",
+      "worker": "local",
+      "template": "x-ar2220-full",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 375,
+        "y": 355,
+        "icon": "router",
+        "group": "export"
+      }
+    },
+    {
+      "id": "Y_Export1",
+      "name": "Y_Export1",
+      "worker": "local",
+      "template": "x-ar2220-full",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 480,
+        "y": 230,
+        "icon": "router",
+        "group": "wan"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "L01",
+      "endpoints": [
+        {
+          "node_id": "X_T1_ACC1",
+          "interface": "GE1/0/2"
+        },
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/7"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "endpoints": [
+        {
+          "node_id": "X_T1_ACC1",
+          "interface": "GE1/0/3"
+        },
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/8"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "endpoints": [
+        {
+          "node_id": "X_T2_ACC1",
+          "interface": "GE1/0/3"
+        },
+        {
+          "node_id": "X_T2_AGG1",
+          "interface": "GE1/0/8"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "endpoints": [
+        {
+          "node_id": "X_T2_ACC1",
+          "interface": "GE1/0/2"
+        },
+        {
+          "node_id": "X_T2_AGG1",
+          "interface": "GE1/0/7"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/4"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/20"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/3"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/19"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/2"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/18"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/1"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/17"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/16"
+        },
+        {
+          "node_id": "X_T2_AGG1",
+          "interface": "GE1/0/4"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/15"
+        },
+        {
+          "node_id": "X_T2_AGG1",
+          "interface": "GE1/0/3"
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/14"
+        },
+        {
+          "node_id": "X_T2_AGG1",
+          "interface": "GE1/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/13"
+        },
+        {
+          "node_id": "X_T2_AGG1",
+          "interface": "GE1/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/1"
+        },
+        {
+          "node_id": "X_T1_Export1",
+          "interface": "GE4/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/2"
+        },
+        {
+          "node_id": "X_T1_Export2",
+          "interface": "GE4/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Export1",
+          "interface": "GE0/0/0"
+        },
+        {
+          "node_id": "X_T1_Export2",
+          "interface": "GE0/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/3"
+        },
+        {
+          "node_id": "X_T1_AC1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L17",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/4"
+        },
+        {
+          "node_id": "X_T1_FW1",
+          "interface": "GE1/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/5"
+        },
+        {
+          "node_id": "X_T1_FW1",
+          "interface": "GE1/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "endpoints": [
+        {
+          "node_id": "X_T1_ACC1",
+          "interface": "GE1/0/1"
+        },
+        {
+          "node_id": "X_T1_AP1",
+          "interface": "MultiGE0/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L20",
+      "endpoints": [
+        {
+          "node_id": "terminal01",
+          "interface": "eth0"
+        },
+        {
+          "node_id": "X_T1_ACC2",
+          "interface": "GE1/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L21",
+      "endpoints": [
+        {
+          "node_id": "X_T2_ACC1",
+          "interface": "GE1/0/1"
+        },
+        {
+          "node_id": "Terminal02",
+          "interface": "eth0"
+        }
+      ]
+    },
+    {
+      "id": "L22",
+      "endpoints": [
+        {
+          "node_id": "Server_switch",
+          "interface": "GE0/0/1"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/6"
+        }
+      ]
+    },
+    {
+      "id": "L23",
+      "endpoints": [
+        {
+          "node_id": "Z_PE1",
+          "interface": "GE0/0/0"
+        },
+        {
+          "node_id": "Z_PE2",
+          "interface": "GE0/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L24",
+      "endpoints": [
+        {
+          "node_id": "X_PE1",
+          "interface": "GE0/0/0"
+        },
+        {
+          "node_id": "X_PE2",
+          "interface": "GE0/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L25",
+      "endpoints": [
+        {
+          "node_id": "Y_PE1",
+          "interface": "GE0/0/0"
+        },
+        {
+          "node_id": "Y_PE2",
+          "interface": "GE0/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L26",
+      "endpoints": [
+        {
+          "node_id": "Z_PE1",
+          "interface": "GE0/0/2"
+        },
+        {
+          "node_id": "Y_PE1",
+          "interface": "GE0/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L27",
+      "endpoints": [
+        {
+          "node_id": "Y_PE2",
+          "interface": "GE0/0/2"
+        },
+        {
+          "node_id": "Z_PE2",
+          "interface": "GE0/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L28",
+      "endpoints": [
+        {
+          "node_id": "X_PE1",
+          "interface": "GE1/0/0"
+        },
+        {
+          "node_id": "X_T1_Export1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L29",
+      "endpoints": [
+        {
+          "node_id": "X_PE2",
+          "interface": "GE1/0/0"
+        },
+        {
+          "node_id": "X_T1_Export2",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L30",
+      "endpoints": [
+        {
+          "node_id": "Z_PE1",
+          "interface": "GE1/0/0"
+        },
+        {
+          "node_id": "Z_Export1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L31",
+      "endpoints": [
+        {
+          "node_id": "Z_Export1",
+          "interface": "GE0/0/2"
+        },
+        {
+          "node_id": "Z_PE2",
+          "interface": "GE1/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L32",
+      "endpoints": [
+        {
+          "node_id": "Y_Export1",
+          "interface": "GE0/0/1"
+        },
+        {
+          "node_id": "Y_PE1",
+          "interface": "GE1/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L33",
+      "endpoints": [
+        {
+          "node_id": "Y_PE2",
+          "interface": "GE1/0/0"
+        },
+        {
+          "node_id": "Y_Export1",
+          "interface": "GE0/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L34",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Export1",
+          "interface": "GE0/0/2"
+        },
+        {
+          "node_id": "ISP1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L35",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Export1",
+          "interface": "GE1/0/0"
+        },
+        {
+          "node_id": "ISP2",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L36",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Export2",
+          "interface": "GE0/0/2"
+        },
+        {
+          "node_id": "ISP1",
+          "interface": "GE0/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L37",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Export2",
+          "interface": "GE1/0/0"
+        },
+        {
+          "node_id": "ISP2",
+          "interface": "GE0/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L38",
+      "endpoints": [
+        {
+          "node_id": "Y_Export1",
+          "interface": "GE1/0/0"
+        },
+        {
+          "node_id": "ISP1",
+          "interface": "GE0/0/3"
+        }
+      ]
+    },
+    {
+      "id": "L39",
+      "endpoints": [
+        {
+          "node_id": "Y_Export1",
+          "interface": "GE2/0/0"
+        },
+        {
+          "node_id": "ISP2",
+          "interface": "GE0/0/3"
+        }
+      ]
+    },
+    {
+      "id": "L40",
+      "endpoints": [
+        {
+          "node_id": "60.99",
+          "interface": "eth0"
+        },
+        {
+          "node_id": "Server_switch",
+          "interface": "GE0/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L41",
+      "endpoints": [
+        {
+          "node_id": "Server_switch",
+          "interface": "GE0/0/3"
+        },
+        {
+          "node_id": "60.100",
+          "interface": "eth0"
+        }
+      ]
+    },
+    {
+      "id": "L42",
+      "endpoints": [
+        {
+          "node_id": "60.101",
+          "interface": "eth0"
+        },
+        {
+          "node_id": "Server_switch",
+          "interface": "GE0/0/4"
+        }
+      ]
+    },
+    {
+      "id": "L43",
+      "endpoints": [
+        {
+          "node_id": "Client1",
+          "interface": "eth0"
+        },
+        {
+          "node_id": "ISP2",
+          "interface": "GE0/0/5"
+        }
+      ]
+    },
+    {
+      "id": "L44",
+      "endpoints": [
+        {
+          "node_id": "X_PE1",
+          "interface": "GE0/0/1"
+        },
+        {
+          "node_id": "Y_PE1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L45",
+      "endpoints": [
+        {
+          "node_id": "X_PE1",
+          "interface": "GE0/0/2"
+        },
+        {
+          "node_id": "Z_PE1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L46",
+      "endpoints": [
+        {
+          "node_id": "Z_PE2",
+          "interface": "GE0/0/1"
+        },
+        {
+          "node_id": "X_PE2",
+          "interface": "GE0/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L47",
+      "endpoints": [
+        {
+          "node_id": "X_PE2",
+          "interface": "GE0/0/1"
+        },
+        {
+          "node_id": "Y_PE2",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L48",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/5"
+        },
+        {
+          "node_id": "X_T1_ACC2",
+          "interface": "GE1/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L49",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/6"
+        },
+        {
+          "node_id": "X_T1_ACC2",
+          "interface": "GE1/0/3"
+        }
+      ]
+    },
+    {
+      "id": "L50",
+      "endpoints": [
+        {
+          "node_id": "X_T2_ACC2",
+          "interface": "GE1/0/1"
+        },
+        {
+          "node_id": "X_T2_AP1",
+          "interface": "MultiGE0/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L51",
+      "endpoints": [
+        {
+          "node_id": "X_T2_AGG1",
+          "interface": "GE1/0/5"
+        },
+        {
+          "node_id": "X_T2_ACC2",
+          "interface": "GE1/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L52",
+      "endpoints": [
+        {
+          "node_id": "X_T2_AGG1",
+          "interface": "GE1/0/6"
+        },
+        {
+          "node_id": "X_T2_ACC2",
+          "interface": "GE1/0/3"
+        }
+      ]
+    }
+  ]
+}

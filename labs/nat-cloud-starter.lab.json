@@ -1,0 +1,73 @@
+{
+  "name": "nat-cloud-starter",
+  "description": "Rootless Internet NAT cloud + Alpine Linux host + SONiC-VS switch (with VNC enabled and live port-forwarding ready)",
+  "annotations": [
+    {
+      "id": "zone-internet",
+      "type": "box",
+      "text": "Rootless Internet Gateway (slirp4netns DHCP/DNS/NAT + Port Forwards)",
+      "x": 220,
+      "y": 110,
+      "width": 560,
+      "height": 180,
+      "color": "#10b981"
+    },
+    {
+      "id": "zone-lab",
+      "type": "box",
+      "text": "Lab Devices (Stop/Start Persistent Overlays)",
+      "x": 140,
+      "y": 400,
+      "width": 720,
+      "height": 240,
+      "color": "#38bdf8"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "SW1",
+      "name": "SW1",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 2048,
+      "ethernet": 3,
+      "vnc": true,
+      "fast_boot": false,
+      "ui": { "x": 320, "y": 530, "icon": "switch", "group": "lab" }
+    },
+    {
+      "id": "PC1",
+      "name": "PC1",
+      "template": "alpine-host",
+      "ethernet": 2,
+      "ui": { "x": 680, "y": 530, "icon": "host", "group": "lab" }
+    }
+  ],
+  "externals": [
+    {
+      "id": "Cloud0",
+      "name": "Cloud0",
+      "kind": "nat_cloud",
+      "cidr": "172.30.250.0/24",
+      "ui": { "x": 500, "y": 210, "icon": "cloud", "group": "internet" }
+    }
+  ],
+  "links": [
+    {
+      "id": "l-pc-cloud",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "PC1", "interface": "eth0" },
+        { "node_id": "Cloud0", "interface": "ext0" }
+      ]
+    },
+    {
+      "id": "l-sw-pc",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "SW1", "interface": "Ethernet0" },
+        { "node_id": "PC1", "interface": "eth1" }
+      ]
+    }
+  ]
+}

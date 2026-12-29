@@ -1,0 +1,15 @@
+# community / huaweiwaf5k-VV200R001C00
+---
+type: qemu
+name: HWAF5000
+description: Huawei WAF5000
+vendor: huawei_vrp5
+icon: Firewall.png
+cpu: 2
+ram: 2048
+ethernet: 2
+console: vnc
+qemu_arch: x86_64
+qemu_version: 4.1.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=dc

@@ -1,0 +1,13 @@
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <syslog xmlns="urn:huawei:yang:huawei-syslog">
+    <servers>
+      <server>
+        <ip-type>ipv4</ip-type>
+        <ipaddress>10.1.60.2</ipaddress>
+        <is-default-vpn>true</is-default-vpn>
+        <vrf-name>_public_</vrf-name>
+        <transport-mode>udp</transport-mode>
+      </server>
+    </servers>
+  </syslog>
+</config>

@@ -1,0 +1,15 @@
+# community / asav-971-001
+---
+type: qemu
+name: ASAv
+description: Cisco ASAv
+vendor: cisco_ios
+icon: Firewall-2D-ASA-S.svg
+cpu: 1
+ram: 2048
+ethernet: 8
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -cpu host -nodefaults -display none -vga std -rtc base=utc

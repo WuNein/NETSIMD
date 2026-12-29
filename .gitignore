@@ -1,0 +1,31 @@
+# Build outputs
+bin/
+*.exe
+
+# Runtime data & vendor images (bring your own images)
+data/
+netsim-data/
+images/
+*.qcow2
+*.img
+*.vmdk
+*.ova
+*.iso
+
+# Packet captures, exam PDFs, logs & archives
+*.pcap
+*.pcapng
+*.pdf
+*.log
+*.bundle
+*.zip
+*.tar.gz
+.env
+
+# Compiled offline patch artifacts
+scripts/images/*/dist/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/

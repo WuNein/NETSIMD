@@ -1,0 +1,28 @@
+AGG1 AP1 5254-0001-0600 ap_noauthen mac  PASS
+AGG1 MAC1 5254-0001-0400 employee mac 21 PASS
+AGG1 market 5254-0001-0800 FAIL: no successful VRP session
+AGG1 procure 5254-0001-0200 FAIL: no successful VRP session
+AGG2 AP2 5254-0001-0700 ap_noauthen mac  PASS
+AGG2 MAC2 5254-0001-0000 employee mac 44 PASS
+AGG2 finance 5254-0001-0300 FAIL: no successful VRP session
+AGG2 hr 5254-0001-0500 FAIL: no successful VRP session
+(6)   User-Name = "525400010400"
+(6) Sent Access-Accept Id 0 from 10.1.60.2:1812 to 10.1.60.1:64544 length 59
+(6)   Tunnel-Private-Group-Id = "procure"
+(7)   User-Name = "525400010400"
+(7)   Acct-Status-Type = Start
+(7) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.1:64544 length 20
+(8)   User-Name = "525400010000"
+(8) Sent Access-Accept Id 0 from 10.1.60.2:1812 to 10.1.60.3:55928 length 54
+(8)   Tunnel-Private-Group-Id = "hr"
+(9)   User-Name = "525400010000"
+(9)   Acct-Status-Type = Start
+(9) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.3:55928 length 20
+(10)   User-Name = "525400010800"
+(10) Sent Access-Reject Id 1 from 10.1.60.2:1812 to 10.1.60.1:64544 length 38
+  EAPOL Packets: TX     : 9          RX     : 0
+  Received  EAPOL Start Packets             : 0
+            EAPOL Response/Identity Packets : 0
+  EAPOL Packets: TX     : 5          RX     : 0
+  Received  EAPOL Start Packets             : 0
+            EAPOL Response/Identity Packets : 0

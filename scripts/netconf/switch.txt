@@ -1,0 +1,42 @@
+screen-length 0 temporary
+system-view
+sysname X_T1_AGG1
+vlan batch 60
+interface GE1/0/1
+port link-type access
+port default vlan 60
+quit
+interface Vlanif60
+ip address 10.1.60.1 24
+quit
+interface LoopBack0
+ip address 10.1.0.6 32
+quit
+aaa
+local-aaa-user password policy administrator
+undo password alert original
+quit
+local-user python password irreversible-cipher Huawei@123
+local-user python privilege level 3
+local-user python service-type ssh
+local-user netconf password irreversible-cipher Huawei@123
+local-user netconf service-type ssh
+local-user netconf privilege level 3
+quit
+ssh user python
+ssh user python authentication-type password
+ssh user python service-type all
+ssh user python sftp-directory flash:/
+ssh user netconf
+ssh user netconf authentication-type password
+ssh user netconf service-type snetconf
+ssh server-source -i LoopBack0
+stelnet server enable
+sftp server enable
+user-interface vty 0 4
+authentication-mode aaa
+protocol inbound ssh
+quit
+netconf
+protocol inbound ssh port 830
+return

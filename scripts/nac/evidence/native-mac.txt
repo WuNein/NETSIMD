@@ -1,0 +1,54 @@
+AGG1 screen-length 0 temporary
+AGG1 display access-user
+ 16385                          -                                        -              Success
+ 49281   525400010400           192.0.2.14                               5254-0001-0400 Success
+ 49282   525400010600           192.0.2.16                               5254-0001-0600 Success
+AGG1 display access-user user-id 49281
+  User name                       : 525400010400
+  Domain-name                     : employee
+  User vlan event                 : Success
+  User vlan source                : server vlan pool
+  Dynamic VLAN ID                 : 21
+  User authentication type        : MAC authentication
+AGG1 display access-user user-id 49282
+  User name                       : 525400010600
+  Domain-name                     : ap_noauthen
+  User vlan event                 : Success
+  User vlan source                : user request
+  User authentication type        : MAC authentication
+AGG2 screen-length 0 temporary
+AGG2 display access-user
+ 16385                          -                                        -              Success
+ 32897   525400010700           192.0.2.17                               5254-0001-0700 Success
+ 49281   525400010000           192.0.2.10                               5254-0001-0000 Success
+AGG2 display access-user user-id 49281
+  User name                       : 525400010000
+  Domain-name                     : employee
+  User vlan event                 : Success
+  User vlan source                : server vlan pool
+  Dynamic VLAN ID                 : 44
+  User authentication type        : MAC authentication
+AGG2 display access-user user-id 32897
+  User name                       : 525400010700
+  Domain-name                     : ap_noauthen
+  User vlan event                 : Success
+  User vlan source                : user request
+  User authentication type        : MAC authentication
+(0)   User-Name = "525400010400"
+(0) Sent Access-Accept Id 0 from 10.1.60.2:1812 to 10.1.60.1:64000 length 59
+(0)   Tunnel-Private-Group-Id = "procure"
+(1)   User-Name = "525400010000"
+(1) Sent Access-Accept Id 0 from 10.1.60.2:1812 to 10.1.60.3:53408 length 54
+(1)   Tunnel-Private-Group-Id = "hr"
+(2)   User-Name = "525400010400"
+(2)   Acct-Status-Type = Start
+(2) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.1:64000 length 20
+(3)   User-Name = "525400010000"
+(3)   Acct-Status-Type = Start
+(3) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.3:53408 length 20
+(4)   User-Name = "525400010400"
+(4)   Acct-Status-Type = Stop
+(4) Sent Accounting-Response Id 1 from 10.1.60.2:1813 to 10.1.60.1:64000 length 20
+(5)   User-Name = "525400010000"
+(5)   Acct-Status-Type = Stop
+(5) Sent Accounting-Response Id 1 from 10.1.60.2:1813 to 10.1.60.3:53408 length 20

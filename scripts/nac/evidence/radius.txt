@@ -1,0 +1,16 @@
+(4) Sent Access-Accept Id 2 from 10.1.60.2:1812 to 10.1.60.3:63326 length 59
+(4)   Tunnel-Type = VLAN
+(4)   Tunnel-Medium-Type = IEEE-802
+(4)   Tunnel-Private-Group-Id = "finance"
+(5) Sent Access-Accept Id 2 from 10.1.60.2:1812 to 10.1.60.1:62456 length 58
+(5)   Tunnel-Type = VLAN
+(5)   Tunnel-Medium-Type = IEEE-802
+(5)   Tunnel-Private-Group-Id = "market"
+(6) Sent Access-Accept Id 3 from 10.1.60.2:1812 to 10.1.60.3:63326 length 54
+(6)   Tunnel-Type = VLAN
+(6)   Tunnel-Medium-Type = IEEE-802
+(6)   Tunnel-Private-Group-Id = "hr"
+(7) Sent Access-Accept Id 3 from 10.1.60.2:1812 to 10.1.60.1:62456 length 59
+(7)   Tunnel-Type = VLAN
+(7)   Tunnel-Medium-Type = IEEE-802
+(7)   Tunnel-Private-Group-Id = "procure"

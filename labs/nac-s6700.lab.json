@@ -1,0 +1,69 @@
+{
+  "name": "HCIE-Wired-NAC-S6700",
+  "description": "HCIE Wired NAC lab: 6x S6730H-V2 (shared ensp-pod) + FreeRADIUS + 802.1X / MAC-Auth / AP terminals",
+  "annotations": [
+    {
+      "id": "zone-agg",
+      "type": "box",
+      "text": "RADIUS Server & Aggregation Layer (S6730H-V2)",
+      "x": 90,
+      "y": 80,
+      "width": 820,
+      "height": 230,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "zone-acc",
+      "type": "box",
+      "text": "Access Layer (S6730H-V2: 802.1X / MAC Auth / VLAN Pool)",
+      "x": 60,
+      "y": 385,
+      "width": 880,
+      "height": 175,
+      "color": "#14b8a6"
+    },
+    {
+      "id": "zone-term",
+      "type": "box",
+      "text": "Terminals (market / procure / finance / hr / MAC / AP)",
+      "x": 40,
+      "y": 640,
+      "width": 920,
+      "height": 265,
+      "color": "#a855f7"
+    }
+  ],
+  "nodes": [
+    { "id": "RAD",     "name": "RAD",     "template": "alpine-host", "worker": "local", "ui": { "x": 500, "y": 145, "icon": "server", "group": "auth" } },
+    { "id": "AGG1",    "name": "AGG1",    "template": "huaweis6700", "driver": "ensp-pod", "worker": "local", "fast_boot": false, "ui": { "x": 310, "y": 245, "icon": "switch", "group": "agg" } },
+    { "id": "AGG2",    "name": "AGG2",    "template": "huaweis6700", "driver": "ensp-pod", "worker": "local", "fast_boot": false, "ui": { "x": 690, "y": 245, "icon": "switch", "group": "agg" } },
+    { "id": "ACC12",   "name": "ACC12",   "template": "huaweis6700", "driver": "ensp-pod", "worker": "local", "fast_boot": false, "ui": { "x": 170, "y": 480, "icon": "switch", "group": "acc" } },
+    { "id": "ACC13",   "name": "ACC13",   "template": "huaweis6700", "driver": "ensp-pod", "worker": "local", "fast_boot": false, "ui": { "x": 390, "y": 480, "icon": "switch", "group": "acc" } },
+    { "id": "ACC22",   "name": "ACC22",   "template": "huaweis6700", "driver": "ensp-pod", "worker": "local", "fast_boot": false, "ui": { "x": 610, "y": 480, "icon": "switch", "group": "acc" } },
+    { "id": "ACC23",   "name": "ACC23",   "template": "huaweis6700", "driver": "ensp-pod", "worker": "local", "fast_boot": false, "ui": { "x": 830, "y": 480, "icon": "switch", "group": "acc" } },
+    { "id": "market",  "name": "market",  "template": "alpine-host", "worker": "local", "ui": { "x": 115, "y": 745, "icon": "host", "group": "terminal" } },
+    { "id": "AP1",     "name": "AP1",     "template": "alpine-host", "worker": "local", "ui": { "x": 225, "y": 835, "icon": "ap",   "group": "terminal" } },
+    { "id": "procure", "name": "procure", "template": "alpine-host", "worker": "local", "ui": { "x": 335, "y": 745, "icon": "host", "group": "terminal" } },
+    { "id": "MAC1",    "name": "MAC1",    "template": "alpine-host", "worker": "local", "ui": { "x": 445, "y": 835, "icon": "host", "group": "terminal" } },
+    { "id": "finance", "name": "finance", "template": "alpine-host", "worker": "local", "ui": { "x": 555, "y": 745, "icon": "host", "group": "terminal" } },
+    { "id": "AP2",     "name": "AP2",     "template": "alpine-host", "worker": "local", "ui": { "x": 665, "y": 835, "icon": "ap",   "group": "terminal" } },
+    { "id": "hr",      "name": "hr",      "template": "alpine-host", "worker": "local", "ui": { "x": 775, "y": 745, "icon": "host", "group": "terminal" } },
+    { "id": "MAC2",    "name": "MAC2",    "template": "alpine-host", "worker": "local", "ui": { "x": 885, "y": 835, "icon": "host", "group": "terminal" } }
+  ],
+  "links": [
+    { "id": "AGG1-RAD",      "type": "p2p", "endpoints": [{ "node_id": "AGG1",  "interface": "GE1/0/1" }, { "node_id": "RAD",     "interface": "eth0" }] },
+    { "id": "AGG1-AGG2",     "type": "p2p", "endpoints": [{ "node_id": "AGG1",  "interface": "GE1/0/4" }, { "node_id": "AGG2",    "interface": "GE1/0/4" }] },
+    { "id": "AGG1-ACC12",    "type": "p2p", "endpoints": [{ "node_id": "AGG1",  "interface": "GE1/0/2" }, { "node_id": "ACC12",   "interface": "GE1/0/1" }] },
+    { "id": "AGG1-ACC13",    "type": "p2p", "endpoints": [{ "node_id": "AGG1",  "interface": "GE1/0/3" }, { "node_id": "ACC13",   "interface": "GE1/0/1" }] },
+    { "id": "AGG2-ACC22",    "type": "p2p", "endpoints": [{ "node_id": "AGG2",  "interface": "GE1/0/2" }, { "node_id": "ACC22",   "interface": "GE1/0/1" }] },
+    { "id": "AGG2-ACC23",    "type": "p2p", "endpoints": [{ "node_id": "AGG2",  "interface": "GE1/0/3" }, { "node_id": "ACC23",   "interface": "GE1/0/1" }] },
+    { "id": "ACC12-market",  "type": "p2p", "endpoints": [{ "node_id": "ACC12", "interface": "GE1/0/2" }, { "node_id": "market",  "interface": "eth0" }] },
+    { "id": "ACC12-AP1",     "type": "p2p", "endpoints": [{ "node_id": "ACC12", "interface": "GE1/0/3" }, { "node_id": "AP1",     "interface": "eth0" }] },
+    { "id": "ACC13-procure", "type": "p2p", "endpoints": [{ "node_id": "ACC13", "interface": "GE1/0/2" }, { "node_id": "procure", "interface": "eth0" }] },
+    { "id": "ACC13-MAC1",    "type": "p2p", "endpoints": [{ "node_id": "ACC13", "interface": "GE1/0/3" }, { "node_id": "MAC1",    "interface": "eth0" }] },
+    { "id": "ACC22-finance", "type": "p2p", "endpoints": [{ "node_id": "ACC22", "interface": "GE1/0/2" }, { "node_id": "finance", "interface": "eth0" }] },
+    { "id": "ACC22-AP2",     "type": "p2p", "endpoints": [{ "node_id": "ACC22", "interface": "GE1/0/3" }, { "node_id": "AP2",     "interface": "eth0" }] },
+    { "id": "ACC23-hr",      "type": "p2p", "endpoints": [{ "node_id": "ACC23", "interface": "GE1/0/2" }, { "node_id": "hr",      "interface": "eth0" }] },
+    { "id": "ACC23-MAC2",    "type": "p2p", "endpoints": [{ "node_id": "ACC23", "interface": "GE1/0/3" }, { "node_id": "MAC2",    "interface": "eth0" }] }
+  ]
+}

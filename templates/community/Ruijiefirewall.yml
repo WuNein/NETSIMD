@@ -1,0 +1,16 @@
+# community / Ruijiefirewall-V1.03
+---
+type: qemu
+name: Ruijie-Z5100
+description: Ruijie vFirewall
+vendor: linux
+icon: ruijiefirewall.png
+cpu: 2
+ram: 2048
+ethernet: 8
+eth_format: G0/{0}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=pc,accel=kvm -vga std -serial mon:stdio -rtc base=utc -cpu host

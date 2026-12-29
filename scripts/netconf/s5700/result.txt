@@ -1,0 +1,38 @@
+TCP 830: [Errno 111] Connection refused
+SSH 22 authenticated
+SSH 22 NETCONF subsystem: Channel closed.
+S5700: SSH/SFTP only, skipping NETCONF
+screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<X_T1_AGG1>
+display power
+--------------------------------------------------------------------------
+ SlotID  PowerNo  Present  Mode   State      Power(W)   Voltage(V)
+--------------------------------------------------------------------------
+ 0       PWRI     NO       N/A    N/A        N/A        N/A
+ 0       PWRII    NO       N/A    N/A        N/A        N/A
+<X_T1_AGG1>
+display fan
+Slot 0: Fan 0 is absent.
+
+<X_T1_AGG1>
+No fan status reported
+display cpu-usage
+<X_T1_AGG1>
+display memory-usage
+ Memory utilization statistics at 2026-12-12 05:29:54-08:00
+ System Total Memory Is: 171493452 bytes
+ Total Memory Used Is: 123512488 bytes
+ Memory Using Percentage Is: 72%
+<X_T1_AGG1>
+display ospf peer brief  
+<X_T1_AGG1>
+save vrpcfg.zip
+Are you sure to save the configuration to flash:/vrpcfg.zip?[Y/N]:y
+y
+flash:/vrpcfg.zip exists, overwrite?[Y/N]:y
+y
+Now saving the current configuration to the slot 0.
+Save the configuration successfully.
+<X_T1_AGG1>
+/lab/s5700/backup/2026_12_12_X_T1_AGG1.zip

@@ -1,0 +1,16 @@
+# community / h3cvfw1k-7.1.064-E1260P45
+---
+type: qemu
+name: H3CvFW
+description: H3C vFW1000
+vendor: h3c_comware
+icon: h3cvfw1k.png
+cpu: 1
+ram: 2048
+ethernet: 8
+eth_format: Gi{1}/{0-1}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -vga std  -rtc base=utc -cpu host

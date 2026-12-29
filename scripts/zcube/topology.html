@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZCube · 双端口接线图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#142941;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1390px;margin:auto;padding:28px 3.5%}header,.bar,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px}h2{font-size:17px}small,p,footer{color:#52667d}small{font:600 12px monospace;letter-spacing:1px}button{cursor:pointer;border:1px solid #ccd7e4;background:white;border-radius:8px;padding:8px 13px;color:inherit;font:inherit;font-size:14px}button:hover,button:focus-visible{border-color:#1266ce}button.on{color:white;background:#163457;border-color:#163457}.bar{margin:20px 0 12px}.layout{display:grid;grid-template-columns:2.25fr 1fr;gap:16px}section,details{border:1px solid #d9e1eb;background:white;border-radius:16px;padding:18px;min-width:0}section svg{width:100%;display:block}svg text{font-family:system-ui,sans-serif;font-weight:600;pointer-events:none}g[role]{cursor:pointer;outline:none}g[role]:hover rect:first-child,g[role]:focus rect:first-child{stroke:#e09b11;stroke-width:3}.a{color:#155ace}.b{color:#00796e}.f{color:#7c46bb}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600}.note{background:#edf4ff;border-radius:10px;padding:12px 16px;min-height:68px;display:flex;align-items:center}.aside{font-size:14px;border-top:1px solid #e4eaf2;padding-top:14px}details{margin-top:14px}summary{cursor:pointer;font-weight:600}table{border-collapse:collapse;width:100%;text-align:left;margin:12px 0}td,th{padding:6px;border-bottom:1px solid #e2e8f0}footer{font-size:13px;padding:14px 0}a{color:#155ace}.scroll{overflow:auto}.scroll svg{min-width:610px}#mesh{max-width:390px;margin:auto}#stats{font-weight:600} @media(max-width:960px){.layout{grid-template-columns:1fr}section{padding:12px}main{padding:16px 3%}}@media print{.layout{grid-template-columns:2.25fr 1fr}.scroll svg{min-width:0}button{display:none}section{break-inside:avoid}}
+</style>
+<main>
+<header><div><small>NETSIMD　 /　 FABRIC LAB</small><h1>ZCube 双端口接线图</h1><p>每个 GPU 各接一台 A 组和一台 B 组 Leaf。两组之间全互联，无 Spine。</p></div>
+<div><button id="four">4 GPU</button> <button id="eight">8 GPU</button> <button id="reset">显示全部</button></div></header>
+<div class="bar"><div id="stats"></div><div class="legend"><span class="a">● P0 多轨接入</span><span class="b">● P1 单轨接入</span><span class="f">● 组间互联</span></div></div>
+<div class="layout">
+<section><div class="row"><h2>01　GPU 接入</h2><p>点击 GPU 或交换机高亮接线</p></div>
+<div class="scroll"><svg id="access" viewBox="0 0 840 460" aria-label="双端口物理接线示意"></svg></div>
+<div class="note" id="info" aria-live="polite"></div></section>
+<section><h2>02　同一批 Leaf 的组间接线</h2><p>四条边分别对应四条独立逻辑链路。</p>
+<svg id="mesh" viewBox="0 0 360 324" aria-label="A B 两组完全二分图"></svg>
+<p class="aside" id="meshInfo"></p></section>
+</div>
+<details open><summary>单根 25G DAC 在实验中的位置</summary>
+<p>可以选一条组间链路，例如 <b class="a">A0</b> → TAP / 网桥 → PF0 ⇄ <b>25G DAC</b> ⇄ PF1 → TAP / 网桥 → <b class="b">B1</b>，其余三条保持虚拟连接。这是待验证的接线方案。若四条链路通过 VLAN 复用同一根线，每个方向合计共享 25 Gbit/s。使用 RXE 的端点仍由软件处理 RDMA。</p></details>
+<details><summary>逐端口接线表与编号公式</summary><div id="table"></div>
+<p>从 0 编号。两组各有 m = n / k = 2 台 Leaf，每台连接 k 个 GPU。GPU i 的 P0 接 A[i mod m]，P1 接 B[⌊i / k⌋]。端口名称是逻辑编号。4 GPU 版对应本地 mini.json 中的 H0 至 H3。</p></details>
+<footer>依据 <a href="https://www.zhipuai.cn/zh/research/160" target="_blank" rel="noopener">智谱 ZCube 原文图 7</a> 缩比绘制。此图展示接线关系，未指定生产路由策略。离线交互，不会修改网卡或启动虚拟机。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),blue='#155ace',green='#00796e',purple='#7c46bb',ink='#173450';
+let n=8,sel='';
+const txt=(x,y,t,c='white',size=16)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" fill="${c}" font-size="${size}">${t}</text>`;
+const group=(id,body,active)=>`<g role="button" aria-label="${id}" aria-pressed="${sel===id}" tabindex="0" data-id="${id}" opacity="${active?1:.34}">${body}</g>`;
+const box=(x,y,w,h,c)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="10" fill="${c}"/>`;
+const path=(d,c,on)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${sel&&on?4:2.6}" opacity="${on?1:.11}"/>`;
+function draw(){
+const k=n/2,hosts=Array.from({length:n},(_,i)=>({id:'GPU'+i,a:'A'+i%2,b:'B'+Math.floor(i/k),x:(i+.5)*840/n}));
+const gpu=hosts.find(h=>h.id===sel),show=id=>!sel||sel===id||gpu&&(id===gpu.a||id===gpu.b);
+const member=h=>!sel||[h.id,h.a,h.b].includes(sel);
+$('four').className=n===4?'on':'';$('eight').className=n===8?'on':'';
+$('stats').textContent=n+' 个 GPU　·　4 台 Leaf　·　'+2*n+' 条接入 + 4 条组间 = '+(2*n+4)+' 条链路';
+let wires='',nodes='',ports='';
+for(const [side,key,c,y,py] of [['A','a',blue,42,194],['B','b',green,418,266]]){
+ for(let j=0;j<2;j++){
+ const id=side+j,x=210+420*j,sy=y+(side==='A'?27:-27);
+ nodes+=group(id,box(x,y,202,54,c)+txt(x,y-3,id+'   ·   Leaf'),show(id));
+ hosts.filter(h=>h[key]===id).forEach((h,r)=>{
+ const sx=x+(r-(k-1)/2)*42,on=!sel||sel===id||sel===h.id;
+ const d=`M${sx} ${sy} C${sx} ${sy+(py-sy)*.45} ${h.x} ${py-(py-sy)*.45} ${h.x} ${py}`;
+ wires+=path(d,c,on);
+ ports+=`<circle cx="${sx}" cy="${sy}" r="5" fill="white" stroke="${c}" stroke-width="2"/>`;
+ });
+ }}
+for(const h of hosts)nodes+=group(h.id,box(h.x,230,90,72,sel===h.id?'#0c2540':'#ebf1f8')+txt(h.x,230,h.id,sel===h.id?'white':ink,17)+box(h.x,194,58,23,blue)+txt(h.x,194,'P0 · '+h.a,'white',12)+box(h.x,266,58,23,green)+txt(h.x,266,'P1 · '+h.b,'white',12),member(h));
+$('access').innerHTML=wires+nodes+ports;
+const loc={A0:[180,39],A1:[180,285],B0:[49,162],B1:[311,162]};
+let fabric='',labels='',edges=[];
+for(const a of ['A0','A1'])for(const b of ['B0','B1']){
+ const [x,y]=loc[a],[u,v]=loc[b],on=!sel||sel===a||sel===b||gpu&&(a===gpu.a||b===gpu.b);
+ fabric+=path(`M${x} ${y}L${u} ${v}`,purple,on);
+ edges.push(a+' ↔ '+b);
+}
+for(const [id,[x,y]] of Object.entries(loc))labels+=group(id,box(x,y,86,48,id[0]==='A'?blue:green)+txt(x,y,id),show(id)||sel[0]!==id[0]&&!gpu);
+$('mesh').innerHTML=fabric+labels+txt(180,151,'K₂,₂',purple,25)+txt(180,179,'完全二分图',ink,14);
+$('meshInfo').textContent=gpu?'紫色高亮表示这两台接入交换机连出的组间线路。GPU 的两个端口无需经过组间链路就能分别接入对应 Leaf。':sel?sel+' 的两条组间链路为 '+edges.filter(e=>e.includes(sel)).join('、')+'。':'A0 和 A1 各连 B0、B1。A0 与 A1 之间、B0 与 B1 之间均无直连。两幅图合起来才是完整拓扑。';
+$('info').textContent=gpu?gpu.id+'　P0 → '+gpu.a+'（多轨）　｜　P1 → '+gpu.b+'（单轨）':sel?sel+' 接入 '+hosts.filter(member).map(h=>h.id).join('、')+'，另有 2 条组间链路。':'蓝线交叉处没有连接点。上方按奇偶交错接入，下方每 '+k+' 个连续编号的 GPU 接入同一台 Leaf。';
+$('table').innerHTML='<table><tr><th>端点</th><th>P0</th><th>P1</th></tr>'+hosts.map(h=>`<tr><td>${h.id}</td><td class="a">${h.a}</td><td class="b">${h.b}</td></tr>`).join('')+'</table>'+edges.join('　');
+}
+function select(e){let g=e.target.closest('[data-id]');if(!g)return;let svg=g.ownerSVGElement,id=g.dataset.id;sel=sel===id?'':id;draw();if(e.type==='keydown')svg.querySelector('[data-id="'+id+'"]').focus()}
+document.addEventListener('click',select);document.addEventListener('keydown',e=>{if(e.key==='Escape'){sel='';draw()}else if(['Enter',' '].includes(e.key)&&e.target.closest('[data-id]')){e.preventDefault();select(e)}});
+$('four').onclick=()=>{n=4;sel='';draw()};$('eight').onclick=()=>{n=8;sel='';draw()};$('reset').onclick=()=>{sel='';draw()};draw();
+</script></html>

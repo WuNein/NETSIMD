@@ -1,0 +1,279 @@
+{
+  "name": "HCIE-T1-pod",
+  "description": "HCIE Datacom Campus T1 Pod: S5700 Core + AirEngine AC + 3x S6730H-V2 (ensp-pod) + Wi-Fi 7 AP + Wired 802.1X Terminal",
+  "annotations": [
+    {
+      "id": "zone-core",
+      "type": "box",
+      "text": "Core Switch & AirEngine WLAN AC",
+      "x": 120,
+      "y": 95,
+      "width": 760,
+      "height": 170,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "zone-agg",
+      "type": "box",
+      "text": "Aggregation Layer (S6730H-V2)",
+      "x": 280,
+      "y": 350,
+      "width": 440,
+      "height": 150,
+      "color": "#14b8a6"
+    },
+    {
+      "id": "zone-acc",
+      "type": "box",
+      "text": "Access Switches, Wi-Fi 7 AP & Wired Terminal",
+      "x": 100,
+      "y": 580,
+      "width": 800,
+      "height": 310,
+      "color": "#a855f7"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "X_T1_AP1",
+      "name": "X_T1_AP1",
+      "worker": "local",
+      "template": "huaweiap",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 300,
+        "y": 825,
+        "icon": "ap",
+        "group": "terminal"
+      }
+    },
+    {
+      "id": "terminal01",
+      "name": "terminal01",
+      "worker": "local",
+      "template": "alpine-host",
+      "ui": {
+        "x": 700,
+        "y": 825,
+        "icon": "host",
+        "group": "terminal"
+      }
+    },
+    {
+      "id": "X_T1_AC1",
+      "name": "X_T1_AC1",
+      "worker": "local",
+      "template": "huaweiac",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 680,
+        "y": 185,
+        "icon": "ac",
+        "group": "wlan"
+      }
+    },
+    {
+      "id": "X_T1_ACC1",
+      "name": "X_T1_ACC1",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 300,
+        "y": 660,
+        "icon": "switch",
+        "group": "acc"
+      }
+    },
+    {
+      "id": "X_T1_ACC2",
+      "name": "X_T1_ACC2",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 700,
+        "y": 660,
+        "icon": "switch",
+        "group": "acc"
+      }
+    },
+    {
+      "id": "X_T1_AGG1",
+      "name": "X_T1_AGG1",
+      "worker": "local",
+      "template": "huaweis6700",
+      "driver": "ensp-pod",
+      "fast_boot": false,
+      "ui": {
+        "x": 500,
+        "y": 430,
+        "icon": "switch",
+        "group": "agg"
+      }
+    },
+    {
+      "id": "X_T1_Core1",
+      "name": "X_T1_Core1",
+      "worker": "local",
+      "template": "x-s5700-redirect",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 350,
+        "y": 185,
+        "icon": "switch",
+        "group": "core"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "L01",
+      "endpoints": [
+        {
+          "node_id": "X_T1_ACC1",
+          "interface": "GE1/0/2"
+        },
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/7"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "endpoints": [
+        {
+          "node_id": "X_T1_ACC1",
+          "interface": "GE1/0/3"
+        },
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/8"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/4"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/20"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/3"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/19"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/2"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/18"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/1"
+        },
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/17"
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Core1",
+          "interface": "GE0/0/3"
+        },
+        {
+          "node_id": "X_T1_AC1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "endpoints": [
+        {
+          "node_id": "X_T1_ACC1",
+          "interface": "GE1/0/1"
+        },
+        {
+          "node_id": "X_T1_AP1",
+          "interface": "MultiGE0/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L20",
+      "endpoints": [
+        {
+          "node_id": "terminal01",
+          "interface": "eth0"
+        },
+        {
+          "node_id": "X_T1_ACC2",
+          "interface": "GE1/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L48",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/5"
+        },
+        {
+          "node_id": "X_T1_ACC2",
+          "interface": "GE1/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L49",
+      "endpoints": [
+        {
+          "node_id": "X_T1_AGG1",
+          "interface": "GE1/0/6"
+        },
+        {
+          "node_id": "X_T1_ACC2",
+          "interface": "GE1/0/3"
+        }
+      ]
+    }
+  ]
+}

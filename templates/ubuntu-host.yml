@@ -1,0 +1,11 @@
+---
+type: container
+name: UbuntuHost
+description: "Lightweight Ubuntu Linux verification host。通用 Linux 实验终端，使用 exec 控制台。首次启动需能取得容器镜像。"
+vendor: linux
+cpu: 1
+ram: 128
+ethernet: 4
+eth_format: eth{0}
+console: exec
+docker_image: m.daocloud.io/docker.io/library/ubuntu:latest

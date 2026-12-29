@@ -1,0 +1,206 @@
+AGG2 screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<AGG2>
+AGG1 screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<AGG1>
+AGG2 system-view
+Enter system view, return user view with return command.
+[AGG2]
+AGG1 system-view
+Enter system view, return user view with return command.
+[AGG1]
+AGG2 test-aaa finance Huawei@123 radius-template Employee
+Info: This operation may take a few seconds. Continue? [Y/N]:y
+Info: Account test succeed.
+[AGG2]
+AGG1 test-aaa market Huawei@123 radius-template Employee
+Info: This operation may take a few seconds. Continue? [Y/N]:y
+Info: Account test succeed.
+[AGG1]
+AGG2 test-aaa hr Huawei@123 radius-template Employee
+Info: This operation may take a few seconds. Continue? [Y/N]:y
+Info: Account test succeed.
+[AGG2]
+AGG2 return
+<AGG2>
+AGG1 test-aaa procure Huawei@123 radius-template Employee
+Info: This operation may take a few seconds. Continue? [Y/N]:y
+Info: Account test succeed.
+[AGG1]
+AGG1 return
+<AGG1>
+AGG2 display dot1x
+  Max users: 10000
+  Current users: 0
+  Global default domain is default
+  Dot1x abnormal-track cache-record-num: 20
+  Quiet function is Enabled
+  Mc-trigger is Enabled
+  Mc-trigger port-up-send is Disabled
+  Parameter set:Quiet Period                  60s   Quiet-times         10
+                Tx Period                     30s   Mac-bypass Delay   30s
+ Eth-Trunk2 status: UP  802.1x protocol is Enabled
+  Dot1x access profile is Employee
+  Authentication mode is multi-authen
+  Authentication method is EAP
+  Reauthentication is disabled
+  Dot1x retry times: 2
+  Authenticating users: 0
+  Current users: 0
+
+  Authentication Success: 0          Failure: 0
+  Enter Enquence        : 0
+  EAPOL Packets: TX     : 5          RX     : 0
+  Sent      EAPOL Request/Identity Packets  : 0
+            EAPOL Request/Challenge Packets : 0
+            Multicast Trigger Packets       : 5
+            EAPOL Success Packets           : 0
+            EAPOL Failure Packets           : 0
+  Received  EAPOL Start Packets             : 0
+            EAPOL Logoff Packets            : 0
+            EAPOL Response/Identity Packets : 0
+            EAPOL Response/Challenge Packets: 0
+ Eth-Trunk3 status: UP  802.1x protocol is Enabled
+  Dot1x access profile is Employee
+  Authentication mode is multi-authen
+  Authentication method is EAP
+  Reauthentication is disabled
+  Dot1x retry times: 2
+  Authenticating users: 0
+  Current users: 0
+
+  Authentication Success: 0          Failure: 0
+  Enter Enquence        : 0
+  EAPOL Packets: TX     : 5          RX     : 0
+  Sent      EAPOL Request/Identity Packets  : 0
+            EAPOL Request/Challenge Packets : 0
+            Multicast Trigger Packets       : 5
+            EAPOL Success Packets           : 0
+            EAPOL Failure Packets           : 0
+  Received  EAPOL Start Packets             : 0
+            EAPOL Logoff Packets            : 0
+            EAPOL Response/Identity Packets : 0
+            EAPOL Response/Challenge Packets: 0
+<AGG2>
+AGG1 display dot1x
+  Max users: 10000
+  Current users: 0
+  Global default domain is default
+  Dot1x abnormal-track cache-record-num: 20
+  Quiet function is Enabled
+  Mc-trigger is Enabled
+  Mc-trigger port-up-send is Disabled
+  Parameter set:Quiet Period                  60s   Quiet-times         10
+                Tx Period                     30s   Mac-bypass Delay   30s
+ Eth-Trunk2 status: UP  802.1x protocol is Enabled
+  Dot1x access profile is Employee
+  Authentication mode is multi-authen
+  Authentication method is EAP
+  Reauthentication is disabled
+  Dot1x retry times: 2
+  Authenticating users: 0
+  Current users: 0
+
+  Authentication Success: 0          Failure: 0
+  Enter Enquence        : 0
+  EAPOL Packets: TX     : 3          RX     : 0
+  Sent      EAPOL Request/Identity Packets  : 0
+            EAPOL Request/Challenge Packets : 0
+            Multicast Trigger Packets       : 3
+            EAPOL Success Packets           : 0
+            EAPOL Failure Packets           : 0
+  Received  EAPOL Start Packets             : 0
+            EAPOL Logoff Packets            : 0
+            EAPOL Response/Identity Packets : 0
+            EAPOL Response/Challenge Packets: 0
+ Eth-Trunk3 status: UP  802.1x protocol is Enabled
+  Dot1x access profile is Employee
+  Authentication mode is multi-authen
+  Authentication method is EAP
+  Reauthentication is disabled
+  Dot1x retry times: 2
+  Authenticating users: 0
+  Current users: 0
+
+  Authentication Success: 0          Failure: 0
+  Enter Enquence        : 0
+  EAPOL Packets: TX     : 4          RX     : 0
+  Sent      EAPOL Request/Identity Packets  : 0
+            EAPOL Request/Challenge Packets : 0
+            Multicast Trigger Packets       : 4
+            EAPOL Success Packets           : 0
+            EAPOL Failure Packets           : 0
+  Received  EAPOL Start Packets             : 0
+            EAPOL Logoff Packets            : 0
+            EAPOL Response/Identity Packets : 0
+            EAPOL Response/Challenge Packets: 0
+<AGG1>
+AGG2 display mac-authen
+  Quiet period is 60s
+  Authentication fail times before quiet is 10
+  Maximum users: 10000
+  Current users: 0
+  Global default domain is default
+
+  MAC-authen domain config by MAC address range:
+  MAC-address     MAC-mask        domain
+  -----------------------------------------------------------------------------
+  5254-0001-0500  ffff-ffff-ffff  ap_noauthen
+  -----------------------------------------------------------------------------
+
+ Eth-Trunk2 state: UP.
+  MAC address authentication is enabled
+  MAC access profile is Employee
+  Reauthentication is disabled
+  Current users: 0
+  Username format: use MAC address without-hyphen as username
+  Authentication Success: 0, Failure: 0
+  0 silent mac address(es) found, 0 printed.
+
+ Eth-Trunk3 state: UP.
+  MAC address authentication is enabled
+  MAC access profile is Employee
+  Reauthentication is disabled
+  Current users: 0
+  Username format: use MAC address without-hyphen as username
+  Authentication Success: 0, Failure: 0
+  0 silent mac address(es) found, 0 printed.
+<AGG2>
+AGG1 display mac-authen
+  Quiet period is 60s
+  Authentication fail times before quiet is 10
+  Maximum users: 10000
+  Current users: 0
+  Global default domain is default
+
+  MAC-authen domain config by MAC address range:
+  MAC-address     MAC-mask        domain
+  -----------------------------------------------------------------------------
+  5254-0001-0400  ffff-ffff-ffff  ap_noauthen
+  -----------------------------------------------------------------------------
+
+ Eth-Trunk2 state: UP.
+  MAC address authentication is enabled
+  MAC access profile is Employee
+  Reauthentication is disabled
+  Current users: 0
+  Username format: use MAC address without-hyphen as username
+  Authentication Success: 0, Failure: 0
+  0 silent mac address(es) found, 0 printed.
+
+ Eth-Trunk3 state: UP.
+  MAC address authentication is enabled
+  MAC access profile is Employee
+  Reauthentication is disabled
+  Current users: 0
+  Username format: use MAC address without-hyphen as username
+  Authentication Success: 0, Failure: 0
+  0 silent mac address(es) found, 0 printed.
+<AGG1>
+AGG2 display access-user
+Info: No online user.
+<AGG2>
+AGG1 display access-user
+Info: No online user.
+<AGG1>

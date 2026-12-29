@@ -1,0 +1,28 @@
+AGG1 screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<AGG1>
+AGG1 display access-user
+ Total: 2
+ ------------------------------------------------------------------------------------------------------
+ UserID  Username               IP address                               MAC            Status
+ ------------------------------------------------------------------------------------------------------
+ 16385                          -                                        -              Success
+ 32897   market                 192.0.2.99                               5254-0001-0100 Success
+ ------------------------------------------------------------------------------------------------------
+<AGG1>
+
+AGG1 market 5254-0001-0100 employee 802.1x 12 PASS
+True
+eth0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+eth0: CTRL-EVENT-EAP-STARTED EAP authentication started
+eth0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=4
+eth0: CTRL-EVENT-EAP-METHOD EAP vendor 0 method 4 (MD5) selected
+eth0: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+eth0: CTRL-EVENT-CONNECTED - Connection to 01:80:c2:00:00:03 completed [id=0 id_str=]
+(0) Sent Access-Challenge Id 0 from 10.1.60.2:1812 to 10.1.60.1:56200 length 80
+(1) Sent Access-Accept Id 1 from 10.1.60.2:1812 to 10.1.60.1:56200 length 72
+(2)   Acct-Status-Type = Start
+  EAPOL Packets: TX     : 4          RX     : 2
+  EAPOL Packets: TX     : 2          RX     : 0
+ 32897    5254-0001-0100/12   2026/12/12 12:46:32     market
+ 32897   market                 192.0.2.99                               5254-0001-0100 Success

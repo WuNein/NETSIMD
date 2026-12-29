@@ -1,0 +1,5 @@
+lab.json
+known_hosts
+backup/
+__pycache__/
+*.log

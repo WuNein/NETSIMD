@@ -1,0 +1,18 @@
+# community / h3cvswitch_S9850-7.1.070-R7643P02
+---
+type: qemu
+name: S9850
+description: H3C vSwitch S9850
+vendor: h3c_comware
+icon: Switch L3.png
+cpu: 2
+ram: 4096
+ethernet: 8
+eth_name:
+- MGE0/0/0
+eth_format: HGE1/0/{1}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -vga std -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc -cpu host

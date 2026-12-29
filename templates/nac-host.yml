@@ -1,0 +1,11 @@
+---
+type: container
+name: NACHost
+description: "Lightweight Alpine container with wpa_supplicant + FreeRADIUS (netsim-nac:latest) for wired 802.1X / MAC / RADIUS NAC verification."
+vendor: linux
+cpu: 1
+ram: 64
+ethernet: 4
+eth_format: eth{0}
+console: exec
+docker_image: netsim-nac:latest

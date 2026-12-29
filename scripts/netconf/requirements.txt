@@ -1,0 +1,2 @@
+paramiko>=4,<6
+ncclient==0.7.2

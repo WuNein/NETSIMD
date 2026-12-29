@@ -1,0 +1,111 @@
+(0)   User-Name = "market"
+(0)   Acct-Session-Id = "AGG1000000000000008049dd4c004128"
+(0) Sent Access-Accept Id 0 from 10.1.60.2:1812 to 10.1.60.1:51786 length 58
+(0)   Tunnel-Private-Group-Id = "market"
+(1)   User-Name = "finance"
+(1)   Acct-Session-Id = "AGG200000000000000806a8f30004128"
+(1) Sent Access-Accept Id 0 from 10.1.60.2:1812 to 10.1.60.3:51140 length 59
+(1)   Tunnel-Private-Group-Id = "finance"
+(2)   User-Name = "procure"
+(2)   Acct-Session-Id = "AGG100000000000000cdff93c4004128"
+(2) Sent Access-Accept Id 1 from 10.1.60.2:1812 to 10.1.60.1:51786 length 59
+(2)   Tunnel-Private-Group-Id = "procure"
+(3)   User-Name = "hr"
+(3)   Acct-Session-Id = "AGG200000000000000dc2f2c5a004128"
+(3) Sent Access-Accept Id 1 from 10.1.60.2:1812 to 10.1.60.3:51140 length 54
+(3)   Tunnel-Private-Group-Id = "hr"
+(4)   Acct-Status-Type = Accounting-On
+(4)   Acct-Session-Id = "2972BDD1D7057A7F"
+(4) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.11:59522 length 20
+(5)   Acct-Status-Type = Accounting-On
+(5)   Acct-Session-Id = "45C1570882B336A4"
+(5) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.11:42636 length 20
+(6)   Acct-Status-Type = Accounting-On
+(6)   Acct-Session-Id = "691E0923E830ADB3"
+(6) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.12:60512 length 20
+(7)   Acct-Status-Type = Accounting-On
+(7)   Acct-Session-Id = "019DFA84D188F013"
+(7) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.12:56804 length 20
+(8)   User-Name = "market"
+(8)   Acct-Session-Id = "71CDE707D37D3FDA"
+(9)   User-Name = "market"
+(9)   Acct-Session-Id = "71CDE707D37D3FDA"
+(9) Sent Access-Reject Id 2 from 10.1.60.2:1812 to 10.1.60.11:43761 length 44
+(10)   Acct-Status-Type = Accounting-Off
+(10)   Acct-Session-Id = "2972BDD1D7057A7F"
+(10) Sent Accounting-Response Id 3 from 10.1.60.2:1813 to 10.1.60.11:59522 length 20
+(11)   Acct-Status-Type = Accounting-Off
+(11)   Acct-Session-Id = "45C1570882B336A4"
+(11) Sent Accounting-Response Id 1 from 10.1.60.2:1813 to 10.1.60.11:42636 length 20
+(12)   Acct-Status-Type = Accounting-On
+(12)   Acct-Session-Id = "83BBC71849567E65"
+(12) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.11:32921 length 20
+(13)   Acct-Status-Type = Accounting-On
+(13)   Acct-Session-Id = "53E2476E67DC8AC4"
+(13) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.11:55007 length 20
+(14)   User-Name = "market"
+(14)   Acct-Session-Id = "185DBD736BA69A97"
+(15)   User-Name = "market"
+(15)   Acct-Session-Id = "185DBD736BA69A97"
+(15) Sent Access-Accept Id 2 from 10.1.60.2:1812 to 10.1.60.11:36150 length 72
+(15)   Tunnel-Private-Group-Id = "market"
+(15)   User-Name = "market"
+(16)   Acct-Status-Type = Start
+(16)   User-Name = "market"
+(16)   Acct-Session-Id = "185DBD736BA69A97"
+(16) Sent Accounting-Response Id 3 from 10.1.60.2:1813 to 10.1.60.11:32921 length 20
+(17)   User-Name = "procure"
+(17)   Acct-Session-Id = "53872DF4BCA7F525"
+(18)   User-Name = "procure"
+(18)   Acct-Session-Id = "53872DF4BCA7F525"
+(18) Sent Access-Accept Id 2 from 10.1.60.2:1812 to 10.1.60.11:45969 length 74
+(18)   Tunnel-Private-Group-Id = "procure"
+(18)   User-Name = "procure"
+(19)   Acct-Status-Type = Start
+(19)   User-Name = "procure"
+(19)   Acct-Session-Id = "53872DF4BCA7F525"
+(19) Sent Accounting-Response Id 3 from 10.1.60.2:1813 to 10.1.60.11:55007 length 20
+(20)   User-Name = "finance"
+(20)   Acct-Session-Id = "2AE51E38FD4801CB"
+(21)   User-Name = "finance"
+(21)   Acct-Session-Id = "2AE51E38FD4801CB"
+(21) Sent Access-Accept Id 2 from 10.1.60.2:1812 to 10.1.60.12:40156 length 74
+(21)   Tunnel-Private-Group-Id = "finance"
+(21)   User-Name = "finance"
+(22)   Acct-Status-Type = Start
+(22)   User-Name = "finance"
+(22)   Acct-Session-Id = "2AE51E38FD4801CB"
+(22) Sent Accounting-Response Id 3 from 10.1.60.2:1813 to 10.1.60.12:60512 length 20
+(23)   User-Name = "hr"
+(23)   Acct-Session-Id = "22103AD75125C04A"
+(24)   User-Name = "hr"
+(24)   Acct-Session-Id = "22103AD75125C04A"
+(24) Sent Access-Accept Id 2 from 10.1.60.2:1812 to 10.1.60.12:47571 length 64
+(24)   Tunnel-Private-Group-Id = "hr"
+(24)   User-Name = "hr"
+(25)   Acct-Status-Type = Start
+(25)   User-Name = "hr"
+(25)   Acct-Session-Id = "22103AD75125C04A"
+(25) Sent Accounting-Response Id 3 from 10.1.60.2:1813 to 10.1.60.12:56804 length 20
+(26)   User-Name = "525400010300"
+(26) Sent Access-Accept Id 2 from 10.1.60.2:1812 to 10.1.60.11:54716 length 59
+(26)   Tunnel-Private-Group-Id = "procure"
+(27)   User-Name = "525400010100"
+(27) Sent Access-Accept Id 88 from 10.1.60.2:1812 to 10.1.60.12:58283 length 54
+(27)   Tunnel-Private-Group-Id = "hr"
+(28)   Acct-Status-Type = Stop
+(28)   User-Name = "market"
+(28)   Acct-Session-Id = "185DBD736BA69A97"
+(28) Sent Accounting-Response Id 4 from 10.1.60.2:1813 to 10.1.60.11:32921 length 20
+(29)   Acct-Status-Type = Stop
+(29)   User-Name = "procure"
+(29)   Acct-Session-Id = "53872DF4BCA7F525"
+(29) Sent Accounting-Response Id 4 from 10.1.60.2:1813 to 10.1.60.11:55007 length 20
+(30)   Acct-Status-Type = Stop
+(30)   User-Name = "hr"
+(30)   Acct-Session-Id = "22103AD75125C04A"
+(30) Sent Accounting-Response Id 4 from 10.1.60.2:1813 to 10.1.60.12:56804 length 20
+(31)   Acct-Status-Type = Stop
+(31)   User-Name = "finance"
+(31)   Acct-Session-Id = "2AE51E38FD4801CB"
+(31) Sent Accounting-Response Id 4 from 10.1.60.2:1813 to 10.1.60.12:60512 length 20

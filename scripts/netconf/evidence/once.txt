@@ -1,0 +1,77 @@
+X_T1_AGG1 bootstrap complete
+22 ssh-rsa SHA256:iErs04QzxwcKy1CcqvTYtg62wTD1KMMSX85WYaoj3bo
+830 ssh-rsa SHA256:iErs04QzxwcKy1CcqvTYtg62wTD1KMMSX85WYaoj3bo
+['urn:huawei:yang:huawei-syslog?module=huawei-syslog&revision=2025-12-12&deviations=huawei-syslog-deviations-S6730', 'urn:huawei:yang:huawei-syslog-deviations-S6730?module=huawei-syslog-deviations-S6730&revision=2025-02-24']
+<ns0:server xmlns:ns0="urn:huawei:yang:huawei-syslog">
+          <ns0:ip-type>ipv4</ns0:ip-type>
+          <ns0:ipaddress>10.1.60.2</ns0:ipaddress>
+          <ns0:is-default-vpn>true</ns0:is-default-vpn>
+          <ns0:vrf-name>_public_</ns0:vrf-name>
+          <ns0:level>debugging</ns0:level>
+          <ns0:port>514</ns0:port>
+          <ns0:facility>local7</ns0:facility>
+          <ns0:channel-id>2</ns0:channel-id>
+          <ns0:timestamp>UTC</ns0:timestamp>
+          <ns0:transport-mode>udp</ns0:transport-mode>
+          <ns0:is-brief-format>false</ns0:is-brief-format>
+          <ns0:is-security-only>false</ns0:is-security-only>
+        </ns0:server>
+
+screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<X_T1_AGG1>
+display device
+LSW's Device status:
+-------------------------------------------------------------------------------------------------
+Slot  Card   Type                           Online   Power Register     Alarm     Primary
+-------------------------------------------------------------------------------------------------
+1     -      LSW                            Present  On    Registered   Normal    Master
+-------------------------------------------------------------------------------------------------
+<X_T1_AGG1>
+display device power
+<X_T1_AGG1>
+display device fan
+--------------------------------------------------------------------------------------------------------------
+FanID      FanNum      Present      Register      Status      Speed      Mode      Airflow Direction
+--------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------
+<X_T1_AGG1>
+No fan status reported
+display cpu-usage
+Slot: 1    CPU:0
+CPU utilization statistics at 2026-12-12 05:25:13 656 ms
+System CPU Using Percentage :   4%
+Dataplane CPU Using Percentage :   0%
+CPU utilization for five seconds: 4%, one minute: 8%, five minutes: 2%.
+Max CPU Usage : -
+Max CPU Usage Stat. Time : -
+State: Unoverload
+Overload threshold:  90%, Overload clear threshold:  75%, Duration:   60s
+------------------
+CPU Usage Details
+--------------------------------------------------------
+CPU     Current  FiveSec   OneMin  FiveMin  Max  MaxTime
+--------------------------------------------------------
+cpu0         4%       4%       8%       2%    -        -
+cpu1         4%       4%       8%       2%    -        -
+--------------------------------------------------------
+<X_T1_AGG1>
+display memory
+Slot: 1   CPU: 0
+Total Physical Available Memory: 3994116 Kbytes
+Total Physical Memory Used: 2504368 Kbytes
+Physical Memory Using Percentage: 62%
+State: Unoverload
+Overload threshold:  92%, Overload clear threshold:  75%, Duration:   60s
+-----------------------------------------------------------------------------------------
+<X_T1_AGG1>
+display ospf peer brief
+<X_T1_AGG1>
+save vrpcfg.zip
+Warning: Are you sure to save the configuration to flash:/vrpcfg.zip? [Y/N]:y
+y
+Now saving the current configuration to the slot 1
+Info: Save the configuration successfully.
+<X_T1_AGG1>
+/lab/backup/2026_12_12_X_T1_AGG1.zip
+{"deleted":"sbx-52988-003"}

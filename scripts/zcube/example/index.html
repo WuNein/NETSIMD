@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZCube · 拓扑实验</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;font:16px/1.6 system-ui;background:#f4f6fa;color:#10293c}
+h1{margin:.2em 0}header,button,small{font-weight:600;color:#12675d}
+section{border:1px solid #d6e2e9;background:white;border-radius:14px;padding:20px;margin-top:18px;overflow:auto}
+button{border:1px solid #d0dae5;border-radius:8px;padding:9px 16px;background:white;cursor:pointer;margin-right:6px}
+button.active{background:#12675d;color:white}table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap}
+td,th{padding:10px 8px;border-bottom:1px solid #edf1f8}th:first-child,td:first-child{text-align:left}
+th{color:#597487;font-size:14px}tr.chosen{background:#e7f6f3}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.cell{display:inline-block;margin:3px;border-radius:5px;background:#156690;color:white;padding:3px 8px}.d{background:#9a4c24}
+.map td{text-align:center;background:#f2f6f9;border:3px solid white;padding:4px}p{color:#486070}h3{margin-top:2px}#delta{font-weight:bold}
+</style>
+<header>NETSIMD　/　AI 网络实验　·　流级模型</header><h1>ZCube 接线对照</h1>
+<p id="meta"></p>
+<button id="test" onclick="draw('test')">留出流量</button><button id="train" onclick="draw('train')">训练流量</button>
+<section><div id="delta"></div><table><thead><tr><th>接线</th><th>成本 ms ↓</th><th>P99 ms ↓</th><th>有效 Gbit/s ↑</th><th>交换机</th><th>交换机间链路</th></tr></thead><tbody id="rows"></tbody></table>
+<p>成本为 P99、平均流完成时间和平均批次耗时的加权和。带宽为全网聚合值。不同架构的设备数量和链路预算不同。</p></section>
+<section><h3>端点接在哪两台交换机上？</h3>
+<p>行对应 A 组，列对应 B 组。每个格子表示这两台交换机共同连接的端点。蓝色为 Prefill，棕色为 Decode。编号从 0 开始。</p>
+<div class="grid" id="maps"></div></section>
+<section><h3>交换机间链路的峰值负载</h3><div class="grid" id="hot"></div></section>
+<p>同一批合成请求在各架构上重放。未模拟 GPU 计算、PFC 或真实交换芯片队列。P99 表示网络流完成时间。</p>
+<script>
+const {metrics:m,designs:ds}={"metrics": {"seed": 42, "steps": 80, "gbps": 25, "policy": "spread", "accepted": [["a", 14, 8, 0.1770753592888923], ["a", 5, 27, 41.108679338666605], ["a", 14, 1, 1.7558535557642472], ["b", 17, 0, 9.833652976001758], ["b", 6, 22, 0.6587969991111038], ["b", 16, 2, 0.032726515932665734], ["b", 7, 24, 0.018029681777790074], ["b", 29, 23, 0.09393493333331548], ["a", 17, 4, 0.09667288177777777], ["a", 20, 3, 0.0706914986666618], ["a", 2, 20, 0.0015291733333526736], ["b", 25, 29, 0.2513960960000077], ["a", 12, 19, 0.29566098285712883], ["b", 7, 15, 2.933143779555536], ["a", 14, 0, 0.3405666661587077], ["a", 6, 3, 0.22470942069841726], ["a", 12, 28, 0.25862170006348606], ["a", 3, 5, 0.12801365333334047]], "train": {"clos": {"cost_ms": 136.84476447099254, "p50_ms": 26.843545599999995, "p99_ms": 177.16740095999992, "mean_ms": 43.436228486637035, "goodput_gbps": 155.56107954545453, "switches": 12, "fabric_links": 32, "access_links": 64, "hot_fabric_MiB": {"S1>A2": 512, "S2>B2": 476, "S2>A2": 448, "S0>A2": 416, "A1>S1": 416}, "peak_MiB": {"B2>H19": 576, "H15>A1": 528, "S1>A2": 512, "A2>H19": 512, "A2>H18": 512}}, "roft": {"cost_ms": 133.91422574276925, "p50_ms": 21.474836479999997, "p99_ms": 177.16740096, "mean_ms": 36.83671685907692, "goodput_gbps": 166.3855970829535, "switches": 12, "fabric_links": 32, "access_links": 64, "hot_fabric_MiB": {"S1>A2": 320, "A3>S1": 260, "S1>A1": 260, "A3>S0": 256, "A0>S0": 256}, "peak_MiB": {"B3>H19": 576, "H15>A3": 528, "A3>H19": 512, "A2>H18": 512, "H10>A2": 512}}, "zcube": {"cost_ms": 189.9738229243208, "p50_ms": 22.81701376, "p99_ms": 257.6980377599999, "mean_ms": 44.95100907328352, "goodput_gbps": 126.97391304347826, "switches": 8, "fabric_links": 16, "access_links": 64, "hot_fabric_MiB": {"A1>B2": 648, "B0>A1": 576, "A0>B2": 520, "A3>B3": 512, "A2>B2": 416}, "peak_MiB": {"A3>H19": 768, "H15>A3": 768, "A1>B2": 648, "B0>A1": 576, "A0>B2": 520}}, "candidate": {"cost_ms": 131.69406771200002, "p50_ms": 21.47483648, "p99_ms": 171.79869184000006, "mean_ms": 39.230373887999995, "goodput_gbps": 162.82337198929528, "switches": 8, "fabric_links": 16, "access_links": 64, "hot_fabric_MiB": {"B1>A0": 400, "A3>B2": 400, "A1>B2": 384, "B0>A0": 272, "A2>B2": 272}, "peak_MiB": {"A0>H19": 576, "B2>H19": 512, "B2>H18": 512, "H10>B1": 512, "H15>B3": 512}}}, "test": {"clos": {"cost_ms": 125.60598342862917, "p50_ms": 22.817013760000002, "p99_ms": 163.74562816, "mean_ms": 37.57235314150336, "goodput_gbps": 156.4303023982991, "switches": 12, "fabric_links": 32, "access_links": 64, "hot_fabric_MiB": {"S3>B2": 452, "S0>B2": 448, "S2>A2": 436, "S1>A2": 424, "S0>A2": 400}, "peak_MiB": {"A2>H17": 640, "B2>H19": 560, "B2>H17": 536, "A2>H19": 528, "B3>H30": 512}}, "roft": {"cost_ms": 124.45929478194236, "p50_ms": 16.777216, "p99_ms": 166.42998271999994, "mean_ms": 32.10166296776958, "goodput_gbps": 169.54453441295544, "switches": 12, "fabric_links": 32, "access_links": 64, "hot_fabric_MiB": {"A1>S1": 384, "S0>A3": 320, "A3>S2": 320, "B3>S2": 288, "B1>S2": 272}, "peak_MiB": {"B1>H17": 640, "B3>H19": 560, "A1>H17": 536, "A3>H19": 528, "B2>H30": 512}}, "zcube": {"cost_ms": 132.33239570312804, "p50_ms": 21.47483648, "p99_ms": 171.79869184000003, "mean_ms": 37.7124147698455, "goodput_gbps": 141.75740479548662, "switches": 8, "fabric_links": 16, "access_links": 64, "hot_fabric_MiB": {"A2>B2": 528, "A1>B3": 512, "A0>B2": 416, "A3>B2": 384, "B1>A0": 384}, "peak_MiB": {"A2>H30": 768, "H10>A2": 768, "B2>H17": 640, "B2>H19": 560, "A1>H17": 536}}, "candidate": {"cost_ms": 129.69093414305183, "p50_ms": 21.474836479999993, "p99_ms": 171.79869183999998, "mean_ms": 34.495734791585186, "goodput_gbps": 156.23665720148406, "switches": 8, "fabric_links": 16, "access_links": 64, "hot_fabric_MiB": {"B1>A0": 640, "A3>B2": 520, "A0>B3": 388, "A1>B3": 384, "A3>B0": 384}, "peak_MiB": {"B2>H19": 648, "A0>H17": 640, "B1>A0": 640, "B0>H17": 536, "A0>H19": 532}}}}, "designs": {"zcube": {"kind": "zcube", "k": 8, "a": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], "b": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3], "policy": "spread"}, "candidate": {"kind": "zcube", "k": 8, "a": [1, 0, 3, 3, 1, 2, 0, 3, 2, 1, 2, 3, 0, 1, 0, 3, 0, 0, 2, 0, 2, 1, 2, 3, 0, 1, 2, 1, 3, 1, 2, 3], "b": [2, 0, 2, 0, 0, 0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 3, 0, 0, 2, 2, 2, 2, 0, 3, 0, 2, 3, 3, 3, 3, 3, 3], "policy": "spread"}}};
+const names={zcube:'ZCube 参考',candidate:'搜索候选',clos:'Clos 简化',roft:'ROFT 简化'};
+const el=id=>document.getElementById(id);
+el('meta').textContent=ds.zcube.a.length+' 个双口端点　·　每方向 '+m.gbps+' Gbit/s　·　种子 '+m.seed+'　·　'+m.steps+' 次提案　·　路由 '+m.policy;
+function draw(mode){
+ const d=m[mode]; for(let id of ['test','train'])el(id).classList.toggle('active',id===mode);
+ const pct=x=>(Math.round((d.candidate[x]/d.zcube[x]-1)*10000)/100).toFixed(2)+'%';
+ el('delta').textContent='候选相对参考　成本 '+pct('cost_ms')+'　P99 '+pct('p99_ms')+'　有效吞吐 '+pct('goodput_gbps');
+ el('rows').innerHTML=Object.entries(d).map(([k,r])=>'<tr class="'+(k==='candidate'?'chosen':'')+'"><td>'+names[k]+'</td>'+[r.cost_ms.toFixed(2),r.p99_ms.toFixed(2),r.goodput_gbps.toFixed(2),r.switches,r.fabric_links].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ el('hot').innerHTML=Object.keys(ds).map(k=>'<div><b>'+names[k]+'</b>'+Object.entries(d[k].hot_fabric_MiB).map(([edge,v])=>'<br>'+edge.replace('>',' → ')+'　'+v+' MiB').join('')+'</div>').join('');
+}
+for(const [k,d] of Object.entries(ds)){
+ const ids=Array.from({length:d.a.length/d.k},(_,i)=>i);
+ let t='<div><b>'+names[k]+'</b><table class="map"><tr><th></th>'+ids.map(i=>'<th>B'+i+'</th>').join('')+'</tr>';
+ for(const i of ids)t+='<tr><th>A'+i+'</th>'+ids.map(j=>'<td>'+d.a.map((a,h)=>a===i&&d.b[h]===j?'<span class="cell '+(h>=d.a.length/2?'d':'')+'">'+h+'</span>':'').join('')+'</td>').join('')+'</tr>';
+ el('maps').innerHTML+=t+'</table></div>';
+}
+draw('test')
+</script></html>

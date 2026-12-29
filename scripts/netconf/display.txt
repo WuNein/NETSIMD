@@ -1,0 +1,7 @@
+screen-length 0 temporary
+display device
+display device power
+display device fan
+display cpu-usage
+display memory
+display ospf peer brief

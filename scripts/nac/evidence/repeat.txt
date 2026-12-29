@@ -1,0 +1,34 @@
+eth0: CTRL-EVENT-EAP-FAILURE EAP authentication failed
+market vlan=11 gateway=10.1.11.1 replies=0/3
+eth0: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+eth0: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+eth0: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+eth0: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+AP1 52:54:00:01:02:00 ap_noauthen
+market EAP success market
+AP2 52:54:00:01:04:00 ap_noauthen
+finance EAP success finance
+MAC1 52:54:00:01:03:00 RADIUS PAP procure
+procure EAP success procure
+MAC2 52:54:00:01:01:00 RADIUS PAP hr
+hr EAP success hr
+hr vlan=41 gateway=10.2.41.1 replies=3/3
+market vlan=11 gateway=10.1.11.1 replies=3/3
+procure vlan=21 gateway=10.1.21.1 replies=3/3
+finance vlan=31 gateway=10.2.31.1 replies=3/3
+AP1 vlan=50 gateway=10.1.50.1 replies=3/3
+MAC2 vlan=41 gateway=10.2.41.1 replies=3/3
+MAC1 vlan=21 gateway=10.1.21.1 replies=3/3
+AP2 vlan=50 gateway=10.2.50.1 replies=3/3
+hr vlan=41 gateway=10.2.41.1 replies=0/3
+market vlan=11 gateway=10.1.11.1 replies=0/3
+procure vlan=21 gateway=10.1.21.1 replies=0/3
+finance vlan=31 gateway=10.2.31.1 replies=0/3
+MAC1 vlan=21 gateway=10.1.21.1 replies=0/3
+AP1 vlan=50 gateway=10.1.50.1 replies=0/3
+MAC2 vlan=41 gateway=10.2.41.1 replies=0/3
+AP2 vlan=50 gateway=10.2.50.1 replies=0/3
+market 073ADB0922B04526 Start + Stop confirmed
+procure C010C829DAF0E042 Start + Stop confirmed
+finance 4842875AC7639A68 Start + Stop confirmed
+hr 75BE846084C016D4 Start + Stop confirmed

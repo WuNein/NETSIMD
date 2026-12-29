@@ -1,0 +1,72 @@
+(0)   User-Name = "market"
+(0)   Acct-Session-Id = "AGG164200000000001a6b7300300082"
+(1)   User-Name = "market"
+(1)   Acct-Session-Id = "AGG164200000000001a6b7300300082"
+(1)   User-Name = "market"
+(2)   User-Name = "procure"
+(2)   Acct-Session-Id = "AGG164201000000001003f700200081"
+(3)   User-Name = "procure"
+(3)   Acct-Session-Id = "AGG164201000000001003f700200081"
+(3)   User-Name = "procure"
+(4)   User-Name = "market"
+(4)   Acct-Status-Type = Start
+(4)   Acct-Session-Id = "AGG164200000000001a6b7300300082"
+(4) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.1:52544 length 20
+(5)   User-Name = "procure"
+(5)   Acct-Status-Type = Start
+(5)   Acct-Session-Id = "AGG164201000000001003f700200081"
+(5) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.1:51416 length 20
+(6)   User-Name = "finance"
+(6)   Acct-Session-Id = "AGG2642000000000019ae0b80200081"
+(7)   User-Name = "finance"
+(7)   Acct-Session-Id = "AGG2642000000000019ae0b80200081"
+(7)   User-Name = "finance"
+(8)   User-Name = "finance"
+(8)   Acct-Status-Type = Start
+(8)   Acct-Session-Id = "AGG2642000000000019ae0b80200081"
+(8) Sent Accounting-Response Id 0 from 10.1.60.2:1813 to 10.1.60.3:61768 length 20
+(9)   User-Name = "525400010600"
+(9)   Acct-Session-Id = "AGG16420100000000159dee80300081"
+(10)   User-Name = "525400010600"
+(10)   Acct-Status-Type = Start
+(10)   Acct-Session-Id = "AGG16420100000000159dee80300081"
+(10) Sent Accounting-Response Id 1 from 10.1.60.2:1813 to 10.1.60.1:52544 length 20
+(11)   User-Name = "hr"
+(11)   Acct-Session-Id = "AGG2642010000000012094280200082"
+(12)   User-Name = "hr"
+(12)   Acct-Session-Id = "AGG2642010000000012094280200082"
+(12)   User-Name = "hr"
+(13)   User-Name = "hr"
+(13)   Acct-Status-Type = Start
+(13)   Acct-Session-Id = "AGG2642010000000012094280200082"
+(13) Sent Accounting-Response Id 1 from 10.1.60.2:1813 to 10.1.60.3:61768 length 20
+(14)   User-Name = "525400010100"
+(14)   Acct-Session-Id = "AGG264201000000001235e000200083"
+(15)   User-Name = "525400010100"
+(15)   Acct-Status-Type = Start
+(15)   Acct-Session-Id = "AGG264201000000001235e000200083"
+(15) Sent Accounting-Response Id 2 from 10.1.60.2:1813 to 10.1.60.3:61768 length 20
+(16)   User-Name = "525400010600"
+(16)   Acct-Status-Type = Stop
+(16)   Acct-Session-Id = "AGG16420100000000159dee80300081"
+(16) Sent Accounting-Response Id 2 from 10.1.60.2:1813 to 10.1.60.1:52544 length 20
+(17)   User-Name = "market"
+(17)   Acct-Status-Type = Stop
+(17)   Acct-Session-Id = "AGG164200000000001a6b7300300082"
+(17) Sent Accounting-Response Id 3 from 10.1.60.2:1813 to 10.1.60.1:52544 length 20
+(18)   User-Name = "procure"
+(18)   Acct-Status-Type = Stop
+(18)   Acct-Session-Id = "AGG164201000000001003f700200081"
+(18) Sent Accounting-Response Id 1 from 10.1.60.2:1813 to 10.1.60.1:51416 length 20
+(19)   User-Name = "finance"
+(19)   Acct-Status-Type = Stop
+(19)   Acct-Session-Id = "AGG2642000000000019ae0b80200081"
+(19) Sent Accounting-Response Id 3 from 10.1.60.2:1813 to 10.1.60.3:61768 length 20
+(20)   User-Name = "hr"
+(20)   Acct-Status-Type = Stop
+(20)   Acct-Session-Id = "AGG2642010000000012094280200082"
+(20) Sent Accounting-Response Id 4 from 10.1.60.2:1813 to 10.1.60.3:61768 length 20
+(21)   User-Name = "525400010100"
+(21)   Acct-Status-Type = Stop
+(21)   Acct-Session-Id = "AGG264201000000001235e000200083"
+(21) Sent Accounting-Response Id 5 from 10.1.60.2:1813 to 10.1.60.3:61768 length 20

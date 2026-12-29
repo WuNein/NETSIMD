@@ -1,0 +1,11 @@
+eth0: CTRL-EVENT-EAP-STARTED EAP authentication started
+eth0: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=4
+eth0: CTRL-EVENT-EAP-METHOD EAP vendor 0 method 4 (MD5) selected
+eth0: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+(0) Sent Access-Challenge Id 0 from 10.1.60.2:1812 to 10.1.60.1:57232 length 80
+(1) Sent Access-Accept Id 1 from 10.1.60.2:1812 to 10.1.60.1:57232 length 72
+(2)   Acct-Status-Type = Start
+ 49281   market                 -                                        5254-0001-0200 Success
+  EAPOL Packets: TX     : 4          RX     : 3
+  EAPOL Packets: TX     : 0          RX     : 0
+ 49281    5254-0001-0200/15   2026/12/12 13:57:51     market

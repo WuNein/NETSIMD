@@ -1,0 +1,35 @@
+---
+type: qemu
+vendor: huawei_vrp5
+name: AR2220 Full (L3+8FE1GE)
+description: "Huawei AR2220 完整版（基于 eNSP V200R003C00）：Slot 0 主板 GE0/0/0~2 + Slot 1 4GEW-T (GE1/0/0~3) + Slot 2 1GEC (GE2/0/0) + Slot 4 8FE1GE (Eth4/0/0~7 + GE4/0/0 二层交换板，原生支持 Vlanif / Trunk / Access)。"
+cpulimit: 1
+icon: huaweiar.svg
+cpu: 2
+ram: 512
+ethernet: 17
+eth_name:
+  - GE0/0/0
+  - GE0/0/1
+  - GE0/0/2
+  - GE1/0/0
+  - GE1/0/1
+  - GE1/0/2
+  - GE1/0/3
+  - GE2/0/0
+  - Eth4/0/0
+  - Eth4/0/1
+  - Eth4/0/2
+  - Eth4/0/3
+  - Eth4/0/4
+  - Eth4/0/5
+  - Eth4/0/6
+  - Eth4/0/7
+  - GE4/0/0
+eth_format: "Port{0}"
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc -cpu qemu64
+...

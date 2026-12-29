@@ -1,0 +1,174 @@
+{
+  "name": "RoCEv2-SONiC-EVPN-VXLAN-Fabric-V2",
+  "description": "2x Spine + 2x Leaf SONiC-VS EVPN-VXLAN fabric bridged to 4x Mellanox ConnectX-4 Lx hardware SR-IOV VFs (mlx5_ib)",
+  "annotations": [
+    {
+      "id": "zone-spine",
+      "type": "box",
+      "text": "Spine Layer (eBGP Underlay + EVPN RR, AS 65000)",
+      "x": 110,
+      "y": 85,
+      "width": 780,
+      "height": 180,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "zone-leaf",
+      "type": "box",
+      "text": "Leaf Layer (SONiC-VS VTEP + Anycast GW + L2/L3 VNI)",
+      "x": 110,
+      "y": 355,
+      "width": 780,
+      "height": 185,
+      "color": "#a855f7"
+    },
+    {
+      "id": "zone-rdma",
+      "type": "box",
+      "text": "Mellanox ConnectX-4 Lx Hardware RDMA VFs (mlx5_ib via tap_bridge)",
+      "x": 60,
+      "y": 650,
+      "width": 880,
+      "height": 200,
+      "color": "#f97316"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Spine1",
+      "name": "Spine1",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 3072,
+      "ethernet": 5,
+      "fast_boot": false,
+      "ui": { "x": 320, "y": 185, "icon": "switch", "group": "spine" }
+    },
+    {
+      "id": "Spine2",
+      "name": "Spine2",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 3072,
+      "ethernet": 5,
+      "fast_boot": false,
+      "ui": { "x": 680, "y": 185, "icon": "switch", "group": "spine" }
+    },
+    {
+      "id": "Leaf1",
+      "name": "Leaf1",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 3072,
+      "ethernet": 5,
+      "fast_boot": false,
+      "ui": { "x": 320, "y": 455, "icon": "switch", "group": "leaf" }
+    },
+    {
+      "id": "Leaf2",
+      "name": "Leaf2",
+      "template": "sonic-vs",
+      "cpu": 2,
+      "ram": 3072,
+      "ethernet": 5,
+      "fast_boot": false,
+      "ui": { "x": 680, "y": 455, "icon": "switch", "group": "leaf" }
+    }
+  ],
+  "externals": [
+    {
+      "id": "RDMA-A",
+      "name": "RDMA-A",
+      "kind": "tap_bridge",
+      "tap_name": "zctap101",
+      "ui": { "x": 175, "y": 760, "icon": "server", "group": "rdma" }
+    },
+    {
+      "id": "RDMA-B",
+      "name": "RDMA-B",
+      "kind": "tap_bridge",
+      "tap_name": "zctap102",
+      "ui": { "x": 390, "y": 760, "icon": "server", "group": "rdma" }
+    },
+    {
+      "id": "RDMA-C",
+      "name": "RDMA-C",
+      "kind": "tap_bridge",
+      "tap_name": "zctap103",
+      "ui": { "x": 610, "y": 760, "icon": "server", "group": "rdma" }
+    },
+    {
+      "id": "RDMA-D",
+      "name": "RDMA-D",
+      "kind": "tap_bridge",
+      "tap_name": "zctap104",
+      "ui": { "x": 825, "y": 760, "icon": "server", "group": "rdma" }
+    }
+  ],
+  "links": [
+    {
+      "id": "l-s1-l1",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Spine1", "interface": "Ethernet0" },
+        { "node_id": "Leaf1", "interface": "Ethernet0" }
+      ]
+    },
+    {
+      "id": "l-s1-l2",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Spine1", "interface": "Ethernet4" },
+        { "node_id": "Leaf2", "interface": "Ethernet0" }
+      ]
+    },
+    {
+      "id": "l-s2-l1",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Spine2", "interface": "Ethernet0" },
+        { "node_id": "Leaf1", "interface": "Ethernet4" }
+      ]
+    },
+    {
+      "id": "l-s2-l2",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Spine2", "interface": "Ethernet4" },
+        { "node_id": "Leaf2", "interface": "Ethernet4" }
+      ]
+    },
+    {
+      "id": "l-l1-a",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Leaf1", "interface": "Ethernet8" },
+        { "node_id": "RDMA-A", "interface": "ext0" }
+      ]
+    },
+    {
+      "id": "l-l1-b",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Leaf1", "interface": "Ethernet12" },
+        { "node_id": "RDMA-B", "interface": "ext0" }
+      ]
+    },
+    {
+      "id": "l-l2-c",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Leaf2", "interface": "Ethernet8" },
+        { "node_id": "RDMA-C", "interface": "ext0" }
+      ]
+    },
+    {
+      "id": "l-l2-d",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "Leaf2", "interface": "Ethernet12" },
+        { "node_id": "RDMA-D", "interface": "ext0" }
+      ]
+    }
+  ]
+}

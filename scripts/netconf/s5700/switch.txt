@@ -1,0 +1,30 @@
+system-view
+sysname X_T1_AGG1
+rsa local-key-pair create
+2048
+vlan batch 60
+interface GigabitEthernet0/0/1
+port link-type access
+port default vlan 60
+quit
+interface Vlanif60
+ip address 10.1.60.1 24
+quit
+interface LoopBack0
+ip address 10.1.0.6 32
+quit
+aaa
+local-user python password cipher Huawei@123
+local-user python privilege level 15
+local-user python service-type ssh
+quit
+ssh user python
+ssh user python authentication-type password
+ssh user python service-type all
+ssh user python sftp-directory flash:/
+stelnet server enable
+sftp server enable
+user-interface vty 0 4
+authentication-mode aaa
+protocol inbound ssh
+return

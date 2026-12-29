@@ -1,0 +1,96 @@
+ACC12 screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<ACC12>
+ACC12 display current-configuration interface Eth-Trunk 1
+#
+interface Eth-Trunk1
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC12>
+ACC12 display current-configuration interface GE1/0/2
+#
+interface GE1/0/2
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC12>
+ACC12 display current-configuration interface GE1/0/3
+#
+interface GE1/0/3
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC12>
+ACC13 screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<ACC13>
+ACC13 display current-configuration interface Eth-Trunk 1
+#
+interface Eth-Trunk1
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC13>
+ACC13 display current-configuration interface GE1/0/2
+#
+interface GE1/0/2
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC13>
+ACC13 display current-configuration interface GE1/0/3
+#
+interface GE1/0/3
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC13>
+ACC22 screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<ACC22>
+ACC22 display current-configuration interface Eth-Trunk 1
+#
+interface Eth-Trunk1
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC22>
+ACC22 display current-configuration interface GE1/0/2
+#
+interface GE1/0/2
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC22>
+ACC22 display current-configuration interface GE1/0/3
+#
+interface GE1/0/3
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC22>
+ACC23 screen-length 0 temporary
+Info: The configuration takes effect on the current user terminal interface only.
+<ACC23>
+ACC23 display current-configuration interface Eth-Trunk 1
+#
+interface Eth-Trunk1
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC23>
+ACC23 display current-configuration interface GE1/0/2
+#
+interface GE1/0/2
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC23>
+ACC23 display current-configuration interface GE1/0/3
+#
+interface GE1/0/3
+ l2protocol-tunnel user-defined-protocol dot1x enable
+#
+return
+<ACC23>

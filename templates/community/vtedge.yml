@@ -1,0 +1,18 @@
+# community / vtedge-18.4.5
+---
+type: qemu
+name: vEdge
+description: Viptela vEdge
+vendor: linux
+icon: SDWAN-2D-vEdge-S.svg
+cpu: 1
+ram: 1024
+ethernet: 5
+eth_name:
+- eth0
+eth_format: ge0/{0}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -cpu host -vga std -usbdevice tablet -boot order=dc -cpu host

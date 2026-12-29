@@ -1,0 +1,15 @@
+# community / asa-9.1.5-Licensed
+---
+type: qemu
+name: ASA
+description: Cisco ASA
+vendor: cisco_ios
+icon: Firewall-2D-ASA-S.svg
+cpu: 1
+ram: 2048
+ethernet: 4
+console: telnet
+qemu_arch: i386
+qemu_version: 4.1.0
+qemu_nic: i82559er
+qemu_options: -machine type=pc,accel=tcg -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc -smbios type=1,product=asa5520 -icount 1

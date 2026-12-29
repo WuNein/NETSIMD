@@ -1,0 +1,17 @@
+---
+type: qemu
+vendor: huawei_vrp5
+name: USG6000V
+description: "Huawei USG6000V eNSP lab。V500R005C10SPC300，仅用于隔离实验。首次登录更改密码。GE0/0/0 管理，GE1/0/0 起为业务口。已验证直连双向 ICMP，跨区转发未测。"
+icon: huaweisw.svg
+cpu: 1
+ram: 2048
+ethernet: 8
+eth_name: [GE0/0/0, GE1/0/0, GE1/0/1, GE1/0/2, GE1/0/3, GE1/0/4, GE1/0/5, GE1/0/6]
+eth_format: "GE0/0/{0}"
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc -cpu host -vga std
+...

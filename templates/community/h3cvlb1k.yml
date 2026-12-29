@@ -1,0 +1,16 @@
+# community / h3cvlb1k-7.1.064-R1171P241102
+---
+type: qemu
+name: H3CvLB
+description: H3C vLB1000
+vendor: h3c_comware
+icon: h3cvlb1k.png
+cpu: 1
+ram: 1024
+ethernet: 8
+eth_format: Gi{1}/{0-1}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -vga std  -rtc base=utc -cpu host

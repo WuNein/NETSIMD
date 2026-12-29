@@ -1,0 +1,18 @@
+---
+type: qemu
+name: WiFi-STA
+description: "Virtual 802.11 Wi-Fi Station (5.10.0-ensp simwifi + wpa_supplicant + iw + udhcpc)。无线客户端，wlan0 对接 AP 无线侧。可用 wpa_supplicant 关联并用 udhcpc 获取地址。"
+vendor: linux
+cpulimit: 0
+icon: Desktop.png
+cpu: 1
+ram: 512
+ethernet: 1
+eth_name:
+  - wlan0
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc -cpu host
+...

@@ -1,0 +1,15 @@
+# community / vios-adventerprisek9-m.spa.159-3.m9
+---
+type: qemu
+name: vIOS
+description: Cisco vIOS Router
+vendor: cisco_ios
+icon: Router-2D-Gen-White-S.svg
+cpu: 1
+ram: 1024
+ethernet: 4
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.4.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -no-user-config -nodefaults -rtc base=utc -cpu host

@@ -1,0 +1,11 @@
+  --- 10.99.0.2 ping statistics ---
+    3 packet(s) transmitted
+    3 packet(s) received
+    0.00% packet loss
+    round-trip min/avg/max = 1/13/38 ms
+VRP (R) Software, Version 5.170 (USG6000V1 V500R005C10SPC300)
+  --- 10.99.0.1 ping statistics ---
+    3 packet(s) transmitted
+    3 packet(s) received
+    0.00% packet loss
+    round-trip min/avg/max = 1/4/10 ms

@@ -1,0 +1,46 @@
+{
+  "name": "hcl-pair",
+  "description": "H3C MSR36 router + S5800 switch quick verification pair",
+  "annotations": [
+    {
+      "id": "zone-hcl",
+      "type": "box",
+      "text": "H3C HCL Comware v7 Pair",
+      "x": 140,
+      "y": 320,
+      "width": 720,
+      "height": 280,
+      "color": "#38bdf8"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "R1",
+      "name": "R1",
+      "template": "msr36_hcl",
+      "driver": "qemu",
+      "worker": "local",
+      "wait_ready": true,
+      "ui": { "x": 310, "y": 470, "icon": "router", "group": "hcl" }
+    },
+    {
+      "id": "S1",
+      "name": "S1",
+      "template": "s5800_hcl",
+      "driver": "qemu",
+      "worker": "local",
+      "wait_ready": true,
+      "ui": { "x": 690, "y": 470, "icon": "switch", "group": "hcl" }
+    }
+  ],
+  "links": [
+    {
+      "id": "pair",
+      "type": "p2p",
+      "endpoints": [
+        { "node_id": "R1", "interface": "GE0/0" },
+        { "node_id": "S1", "interface": "GE1/0/1" }
+      ]
+    }
+  ]
+}

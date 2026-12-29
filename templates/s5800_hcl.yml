@@ -1,0 +1,102 @@
+# Copyright (c) 2026, 韧体
+# All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#     * Redistributions of source code must retain the above copyright
+#       notice, this list of conditions and the following disclaimer.
+#     * Redistributions in binary form must reproduce the above copyright
+#       notice, this list of conditions and the following disclaimer in the
+#       documentation and/or other materials provided with the distribution.
+#     * Neither the name of the UNetLab Ltd nor  the name of EVE-NG Ltd nor the
+#       names of its contributors may be used to endorse or promote products
+#       derived from this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+# ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+# WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> BE LIABLE FOR ANY
+# DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+# LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+# ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+# SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+# ******************************************************************
+# * @organization EmulatedLab(QQ Group1:593920308 Group2:178989902)*
+# * @link http://www.emulatedlab.com                               *
+# ******************************************************************
+---
+type: qemu
+vendor: h3c_comware
+pci_mode: multifunction
+description: "H3C S5820V2-54QS-GE-HCL。实测 S5820V2-54QS-GE，Comware 7.1.075。保留 PCI 多功能模式及第二串口。GE1/0/1 和 GE1/0/2 已验证，测试前确认 STP 已转发。"
+config_script: config_hcl.py
+device_family: switchL3
+name: S5800
+cpulimit: 0
+icon: Switch-2D-L3-Generic-S.svg
+cpu: 2
+ram: 512
+ethernet: 55
+eth_name:
+- MGE0/0/0
+- GE1/0/1
+- GE1/0/2
+- GE1/0/3
+- GE1/0/4
+- GE1/0/5
+- GE1/0/6
+- GE1/0/7
+- GE1/0/8
+- GE1/0/9
+- GE1/0/10
+- GE1/0/11
+- GE1/0/12
+- GE1/0/13
+- GE1/0/14
+- GE1/0/15
+- GE1/0/16
+- GE1/0/17
+- GE1/0/18
+- GE1/0/19
+- GE1/0/20
+- GE1/0/21
+- GE1/0/22
+- GE1/0/23
+- GE1/0/24
+- GE1/0/25
+- GE1/0/26
+- GE1/0/27
+- GE1/0/28
+- GE1/0/29
+- GE1/0/30
+- GE1/0/31
+- GE1/0/32
+- GE1/0/33
+- GE1/0/34
+- GE1/0/35
+- GE1/0/36
+- GE1/0/37
+- GE1/0/38
+- GE1/0/39
+- GE1/0/40
+- GE1/0/41
+- GE1/0/42
+- GE1/0/43
+- GE1/0/44
+- GE1/0/45
+- GE1/0/46
+- GE1/0/47
+- GE1/0/48
+- XGE1/0/49
+- XGE1/0/50
+- XGE1/0/51
+- XGE1/0/52
+- FGE1/0/53
+- FGE1/0/54
+console: telnet
+qemu_arch: x86_64
+qemu_version: 5.2.0
+qemu_nic: e1000
+qemu_options: "-machine type=pc,accel=kvm -cpu qemu32,+aes,+pdpe1gb,+x2apic,+pae,+nx -display none -device pcnet,mac=08:00:27:34:0d:69 -serial null -serial stdio -monitor none"

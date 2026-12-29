@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+sid=$(python3 -c 'import json;print(json.load(open("lab.json"))["sandbox_id"])')
+docker run --rm -i --user "$(id -u):$(id -g)" --network "container:netsim-$sid-terminal01" -v "$PWD:/lab" -v /etc/localtime:/etc/localtime:ro -e SSH_PASSWORD -e NETCONF_PASSWORD netsim-netconf "$@"

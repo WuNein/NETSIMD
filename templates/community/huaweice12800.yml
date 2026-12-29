@@ -1,0 +1,19 @@
+# community / huaweice12800-V200R005C10SPC607B607-EmulatedLab-v4
+---
+type: qemu
+name: CE12800-CE
+description: Huawei CloudEngine 12800
+vendor: huawei_vrp8
+icon: ce.png
+cpu: 2
+ram: 2048
+ethernet: 12
+eth_name:
+- MEth0/0/0
+- NULL0
+eth_format: GE1/0/{0}
+console: telnet
+qemu_arch: x86_64
+qemu_version: 2.12.0
+qemu_nic: virtio-net-pci
+qemu_options: -machine type=q35,accel=kvm -serial mon:stdio -nographic -nodefaults -rtc base=utc -cpu host

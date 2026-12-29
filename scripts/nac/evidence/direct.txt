@@ -1,0 +1,17 @@
+AGG1  display dot1x（GE1/0/5 摘录）
+ GE1/0/5 status: UP  802.1x protocol is Enabled
+  Dot1x access profile is Employee
+  Authentication mode is multi-authen
+  Authentication method is EAP
+  Authentication Success: 0          Failure: 0
+  Enter Enquence        : 0
+  EAPOL Packets: TX     : 1          RX     : 0
+  Sent      EAPOL Request/Identity Packets  : 0
+            EAPOL Request/Challenge Packets : 0
+            Multicast Trigger Packets       : 1
+            EAPOL Success Packets           : 0
+            EAPOL Failure Packets           : 0
+  Received  EAPOL Start Packets             : 0
+            EAPOL Logoff Packets            : 0
+            EAPOL Response/Identity Packets : 0
+            EAPOL Response/Challenge Packets: 0

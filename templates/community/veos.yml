@@ -1,0 +1,15 @@
+# community / veos-4.32.4.1M
+---
+type: qemu
+name: vEOS
+description: Arista vEOS Switch
+vendor: arista_eos
+icon: Switch-2D-L2-Arista-S.svg
+cpu: 1
+ram: 4096
+ethernet: 9
+console: telnet
+qemu_arch: x86_64
+qemu_version: 4.1.0
+qemu_nic: e1000
+qemu_options: -machine type=pc,accel=kvm -serial mon:stdio -nographic -display none -no-user-config -rtc base=utc -boot order=d -cpu host
