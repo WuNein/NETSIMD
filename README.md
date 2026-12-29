@@ -147,11 +147,18 @@ $CLI destroy "$SBX"
   bash scripts/images/prepare_hcie.sh --images-dir ./images --data-dir ./data --check
   bash scripts/images/prepare_hcie.sh --images-dir ./images --data-dir ./data --patch-dir ./patches
   ```
-- **HCIE-Datacom 完整拓扑 + 考场初始预配置一键启动**（预配置脚本已在 [scripts/hcie/preconfig.py](scripts/hcie/preconfig.py) 中内置，不含 PDF 题本）：
+- **HCIE-Datacom 完整拓扑 + 考场初始预配置一键启动**（同时支持 **MPLS 广域网版** 与 **SRv6 NE8000 广域网版**，X 园区与 4 台 Export 完全一致；预配置脚本已在 [scripts/hcie/preconfig.py](scripts/hcie/preconfig.py) 中内置，不含 PDF 题本）：
   ```bash
-  python3 scripts/hcie/lab.py up              # 拉起完整 HCIE 拓扑（含 AC + 2 AP + Wi-Fi STA；加 --no-wlan 跳过无线）
+  # 方式 1：MPLS 广域网版（6× AR2200 PE + 完整 X 园区，本机 20GB 内存即可全开）
+  python3 scripts/hcie/lab.py up              # 默认含 AC + 2 AP + Wi-Fi STA（加 --no-wlan 跳过无线）
   python3 scripts/hcie/preconfig.py           # 并发刷入 21 台华为设备 + 7 台容器 + FreeRADIUS + 802.1X/Wi-Fi 预配置
-  python3 scripts/hcie/export_mobaxterm.py --host <LAN_IP>  # 按分区导出 MobaXterm 书签
+
+  # 方式 2：SRv6 广域网 + 完整 X 园区版（6× NE8000 pic_slot=5 FastIO + 完全一致的 X 园区与 4 Export）
+  python3 scripts/hcie/lab.py up --wan srv6   # 全本地建议 32GB+ 内存，或加 --pe-worker worker1 把 6 台 NE8000 放到远端
+  python3 scripts/hcie/preconfig.py           # 自动识别 NE8000 并转为 VRPv8 GE0/5/x 预配置 + commit
+
+  # 导出按角色分组的 MobaXterm 书签
+  python3 scripts/hcie/export_mobaxterm.py --host <LAN_IP>
   ```
 
 ---

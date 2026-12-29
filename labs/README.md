@@ -67,7 +67,9 @@ python3 skill/netrl-sandbox/scripts/netsim_cli.py create --file ./my-lab-backup/
 | [`roce-evpn-v2.lab.json`](roce-evpn-v2.lab.json) | 4 SONiC-VS + 4 `tap_bridge` | RoCEv2 SONiC EVPN-VXLAN Fabric V2（2 Spine + 2 Leaf + 4× Mellanox ConnectX-4 Lx 硬件 VF） |
 | [`roce-evpn-vhost.lab.json`](roce-evpn-vhost.lab.json) | 4 SONiC-VS (`virtio-net-pci` + `vhost_taps`) | RoCEv2 零拷贝 `vhost-net` 极速版（实测 7.84 Gbps `mlx5_ib` 硬件卸载，需先执行 `scripts/roce_evpn/hw_setup.sh up`） |
 | [`hcie-t1-pod.lab.json`](hcie-t1-pod.lab.json) | 7 节点 / 11 链路 | HCIE 数通园区 T1 精简拓扑（S5700 Core + AirEngine AC + 3× S6730H-V2 + Wi-Fi 7 AP + 有线 802.1X 终端） |
-| [`hcie-full-pod.lab.json`](hcie-full-pod.lab.json) | 31 节点 / 52 链路 | HCIE 数通完整拓扑（MPLS WAN + 双出口 AR2220 + USG6000V + S5700 Core + AC/AP + 6× S6730H-V2 + 服务器与 Wi-Fi STA） |
+| [`hcie-full-pod.lab.json`](hcie-full-pod.lab.json) | 31 节点 / 52 链路 | HCIE 数通完整拓扑（MPLS WAN 版：6× AR2200 PE + 双出口 AR2220 + USG6000V + S5700 Core + AC/AP + 6× S6730H-V2 + 服务器与 Wi-Fi STA） |
+| [`hcie-srv6-full-pod.lab.json`](hcie-srv6-full-pod.lab.json) | 31 节点 / 52 链路 | HCIE 数通 **SRv6 完整拓扑**（X 园区与 4 台 Export 完全一致，6 台 WAN PE 替换为 NE8000X-M14 `ensp-pod` `pic_slot=5` 原生 `GE0/5/0..2, GE0/5/7`） |
+| [`hcie-srv6-wan.lab.json`](hcie-srv6-wan.lab.json) | 10 节点 / 16 链路 | HCIE SRv6 独立广域网拓扑（6× NE8000 `pic_slot=5` FastIO + 4× AR2220 Export CE，适合 16–24GB 机器单练 SRv6） |
 | [`nac-s6700.lab.json`](nac-s6700.lab.json) | 15 节点 / 14 链路 | HCIE 有线准入认证实验（6× S6730H-V2 + RADIUS + 802.1X / MAC 认证 / VLAN Pool） |
 | [`hcl-pair.lab.json`](hcl-pair.lab.json) | 2 节点 / 1 链路 | H3C MSR36 + S5800 Comware v7 双机互联验证 |
 | [`usg6000v-pair.lab.json`](usg6000v-pair.lab.json) | 2 节点 / 1 链路 | 华为 USG6000V 双防火墙 HA / IPsec 安全策略验证 |

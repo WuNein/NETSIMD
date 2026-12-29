@@ -15,9 +15,9 @@ from pathlib import Path
 STATE = Path(__file__).with_name("lab.json")
 
 
-def telnet_push(name, port, cmds, vrpv8=False, is_fw=False):
+def telnet_push(name, port, cmds, vrpv8=False, is_fw=False, host="127.0.0.1"):
     t0 = time.time()
-    c = socket.create_connection(("127.0.0.1", port), timeout=10)
+    c = socket.create_connection((host, port), timeout=10)
     c.settimeout(0.35)
     buf = ""
 
@@ -993,25 +993,52 @@ finally:
         print(f"  [Terminal05    ] wifi helper install skipped: {e}")
 
 
+def adapt_pe_cmds_for_ne8000(cmds):
+    """Convert AR2200 PE baseline preconfig lines to NE8000 VRPv8 (pic_slot=5: GE0/5/0..2, GE0/5/7)."""
+    out = []
+    for ln in cmds:
+        s = (
+            ln.replace("GE0/0/0", "GE0/5/0")
+              .replace("GE0/0/1", "GE0/5/1")
+              .replace("GE0/0/2", "GE0/5/2")
+              .replace("GE1/0/0", "GE0/5/7")
+        )
+        # VRPv8 sub-interfaces require `encapsulation dot1q-termination` before `dot1q termination vid`
+        if s.strip().startswith("dot1q termination vid "):
+            out.append(" encapsulation dot1q-termination")
+        out.append(s)
+        if s.startswith("interface GE0/5/") and "." not in s:
+            out.append(" undo shutdown")
+    return out
+
+
 def main():
     sbx = json.loads(STATE.read_text())
     configure_containers(sbx)
-    ports = {
-        n["id"]: int(n["access"]["telnet"].split(":")[1])
-        for n in sbx["nodes"]
-        if "telnet" in n.get("access", {})
-    }
-    if "Terminal05" in ports:
-        configure_wifi_sta(ports["Terminal05"])
+    node_tpl = {n["id"]: n.get("template", "") for n in sbx["nodes"]}
+    endpoints = {}
+    for n in sbx["nodes"]:
+        if "telnet" in n.get("access", {}):
+            h, p = n["access"]["telnet"].rsplit(":", 1)
+            endpoints[n["id"]] = (h, int(p))
+    if "Terminal05" in endpoints:
+        configure_wifi_sta(endpoints["Terminal05"][1])
     vrpv8, vrpv5 = build_configs()
+
+    # Auto-upgrade PE preconfigs from VRPv5 (AR2200) to VRPv8 (NE8000 GE0/5/x) when --wan srv6 is used!
+    for pe in ("X_PE1", "X_PE2", "Y_PE1", "Y_PE2", "Z_PE1", "Z_PE2"):
+        if node_tpl.get(pe) == "huaweine8000" and pe in vrpv5:
+            vrpv8[pe] = adapt_pe_cmds_for_ne8000(vrpv5.pop(pe))
 
     tasks = []
     for name, cmds in vrpv8.items():
-        if name in ports:
-            tasks.append((name, ports[name], cmds, True, False))
+        if name in endpoints:
+            h, p = endpoints[name]
+            tasks.append((name, p, cmds, True, False, h))
     for name, cmds in vrpv5.items():
-        if name in ports:
-            tasks.append((name, ports[name], cmds, False, name == "X_T1_FW1"))
+        if name in endpoints:
+            h, p = endpoints[name]
+            tasks.append((name, p, cmds, False, name == "X_T1_FW1", h))
 
     print(f"\nPushing original HCIE pre-configs to {len(tasks)} Huawei devices in parallel...", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:

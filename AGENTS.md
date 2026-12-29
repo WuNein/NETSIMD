@@ -144,10 +144,11 @@ CLI="python3 skill/netrl-sandbox/scripts/netsim_cli.py"
 SBX=$($CLI create --file labs/nat-cloud-starter.lab.json --id-only)
 
 # 2) 或一键拉起完整 HCIE-Datacom 实验 + 刷入全部初始预配置（21 台华为设备 + 7 台容器 + FreeRADIUS + AC/AP/STA）：
-#    python3 scripts/hcie/lab.py up              # 默认含 AC + 2 AP + Wi-Fi STA（不带无线可加 --no-wlan）
-#    python3 scripts/hcie/preconfig.py           # 并发刷入考场初始预配置 + FreeRADIUS 账号(hr/market/procure/finance)
+#    python3 scripts/hcie/lab.py up              # MPLS 广域网版（默认含 AC + 2 AP + Wi-Fi STA；加 --no-wlan 跳过无线）
+#    python3 scripts/hcie/lab.py up --wan srv6   # SRv6 广域网 + 完整 X 园区版（6× NE8000 pic_slot=5；可用 --pe-worker 远端分担）
+#    python3 scripts/hcie/preconfig.py           # 自动适配 MPLS(AR2200) 或 SRv6(NE8000 VRPv8 GE0/5/x)，并发刷入全套预配置
 #    python3 scripts/hcie/export_mobaxterm.py --host "$LAN_IP"   # 按角色分组导出 MobaXterm 书签
-#    （纯空拓扑也可用 $CLI create --file labs/hcie-t1-pod.lab.json 或 labs/hcie-full-pod.lab.json）
+#    （标准 *.lab.json：labs/hcie-t1-pod.lab.json / hcie-full-pod.lab.json / hcie-srv6-full-pod.lab.json / hcie-srv6-wan.lab.json）
 
 # 3) 查看节点状态与 Telnet/VNC 端口
 $CLI export "$SBX" --format ascii

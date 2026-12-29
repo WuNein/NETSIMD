@@ -50,7 +50,7 @@ def api(method, path, body=None, timeout=300):
         raise
 
 
-def build_topology(include_wlan=False):
+def build_topology(include_wlan=False, wan_mode="mpls", pe_worker="local"):
     nodes = []
     links = []
 
@@ -77,9 +77,12 @@ def build_topology(include_wlan=False):
     # 3. Campus Firewall: USG6000V
     add_node("X_T1_FW1", "x-usg6000v", driver="qemu", fast_boot=False)
 
-    # 4. MPLS WAN PEs (6x AR2200, 288 MiB / 1 vCPU each)
+    # 4. WAN PEs: either MPLS (6x AR2200) or SRv6 (6x NE8000X-M14 in shared ensp-pod, native GE0/5/x)
     for pe in ["X_PE1", "X_PE2", "Y_PE1", "Y_PE2", "Z_PE1", "Z_PE2"]:
-        add_node(pe, "huaweiar2200", driver="qemu", ram=288, cpu=1, ethernet=4, fast_boot=False)
+        if wan_mode == "srv6":
+            add_node(pe, "huaweine8000", worker=pe_worker, driver="ensp-pod", pic_slot=5, fast_boot=True)
+        else:
+            add_node(pe, "huaweiar2200", worker=pe_worker, driver="qemu", ram=288, cpu=1, ethernet=4, fast_boot=False)
 
     # 5. Site Export CEs: X_T1_Export1/2 & Y_Export1 use x-ar2220-full (native GE1/0/0, GE2/0/0, 8FE1GE GE4/0/0+Vlanif);
     #    Z_Export1 only needs 2 L3 links so keeps lightweight huaweiar2200.
@@ -157,28 +160,29 @@ def build_topology(include_wlan=False):
             ],
         })
 
-    # === MPLS WAN BACKBONE (exact port mapping from MPLS PDF & .topo) ===
-    # Cross-plane PE links (GE0/0/0)
-    wire("X_PE1", "GE0/0/0", "X_PE2", "GE0/0/0")
-    wire("Y_PE1", "GE0/0/0", "Y_PE2", "GE0/0/0")
-    wire("Z_PE1", "GE0/0/0", "Z_PE2", "GE0/0/0")
+    # === WAN BACKBONE (MPLS AR2200 GE0/0/0..2+GE1/0/0 OR SRv6 NE8000 GE0/5/0..2+GE0/5/7) ===
+    p0, p1, p2, pce = ("GE0/5/0", "GE0/5/1", "GE0/5/2", "GE0/5/7") if wan_mode == "srv6" else ("GE0/0/0", "GE0/0/1", "GE0/0/2", "GE1/0/0")
+    # Cross-plane PE links
+    wire("X_PE1", p0, "X_PE2", p0)
+    wire("Y_PE1", p0, "Y_PE2", p0)
+    wire("Z_PE1", p0, "Z_PE2", p0)
     # Plane A ring (X_PE1, Y_PE1, Z_PE1)
-    wire("X_PE1", "GE0/0/1", "Y_PE1", "GE0/0/1")
-    wire("X_PE1", "GE0/0/2", "Z_PE1", "GE0/0/1")
-    wire("Y_PE1", "GE0/0/2", "Z_PE1", "GE0/0/2")
+    wire("X_PE1", p1, "Y_PE1", p1)
+    wire("X_PE1", p2, "Z_PE1", p1)
+    wire("Y_PE1", p2, "Z_PE1", p2)
     # Plane B ring (X_PE2, Y_PE2, Z_PE2)
-    wire("X_PE2", "GE0/0/1", "Y_PE2", "GE0/0/1")
-    wire("X_PE2", "GE0/0/2", "Z_PE2", "GE0/0/1")
-    wire("Y_PE2", "GE0/0/2", "Z_PE2", "GE0/0/2")
+    wire("X_PE2", p1, "Y_PE2", p1)
+    wire("X_PE2", p2, "Z_PE2", p1)
+    wire("Y_PE2", p2, "Z_PE2", p2)
 
-    # PE <-> Export CEs
+    # PE <-> Export CEs (Export interfaces stay 100% identical across MPLS & SRv6!)
     wire("X_T1_Export1", "GE0/0/0", "X_T1_Export2", "GE0/0/0")
-    wire("X_PE1", "GE1/0/0", "X_T1_Export1", "GE0/0/1")
-    wire("X_PE2", "GE1/0/0", "X_T1_Export2", "GE0/0/1")
-    wire("Y_PE1", "GE1/0/0", "Y_Export1", "GE0/0/1")
-    wire("Y_PE2", "GE1/0/0", "Y_Export1", "GE0/0/2")
-    wire("Z_PE1", "GE1/0/0", "Z_Export1", "GE0/0/1")
-    wire("Z_PE2", "GE1/0/0", "Z_Export1", "GE0/0/2")
+    wire("X_PE1", pce, "X_T1_Export1", "GE0/0/1")
+    wire("X_PE2", pce, "X_T1_Export2", "GE0/0/1")
+    wire("Y_PE1", pce, "Y_Export1", "GE0/0/1")
+    wire("Y_PE2", pce, "Y_Export1", "GE0/0/2")
+    wire("Z_PE1", pce, "Z_Export1", "GE0/0/1")
+    wire("Z_PE2", pce, "Z_Export1", "GE0/0/2")
 
     # Exports <-> ISP1 / ISP2 + Client1
     wire("X_T1_Export1", "GE0/0/2", "ISP1", "GE0/0/1")
@@ -190,14 +194,15 @@ def build_topology(include_wlan=False):
     wire("Y_Export1", "GE2/0/0", "ISP2", "GE0/0/3")
     wire("Client1", "eth0", "ISP2", "GE0/0/5")
 
-    return {"name": "HCIE-Datacom-Full", "nodes": nodes, "links": links}
+    name = "HCIE-Datacom-SRv6-Full" if wan_mode == "srv6" else "HCIE-Datacom-Full"
+    return {"name": name, "nodes": nodes, "links": links}
 
 
 def cmd_up(args):
     if STATE.exists():
         print(f"{STATE} already exists. Run `down` first or inspect `status`.", file=sys.stderr)
         sys.exit(1)
-    topo = build_topology(include_wlan=args.with_wlan)
+    topo = build_topology(include_wlan=args.with_wlan, wan_mode=args.wan, pe_worker=args.pe_worker)
     nodes = topo["nodes"]
     links = topo["links"]
     print(f"Creating HCIE-Datacom sandbox: {len(nodes)} nodes, {len(links)} links (phased startup)...")
@@ -279,6 +284,8 @@ def main():
     p = argparse.ArgumentParser(description="Manage full local HCIE-Datacom sandbox")
     sub = p.add_subparsers(dest="cmd", required=True)
     up = sub.add_parser("up", help="Create full HCIE-Datacom sandbox (includes AC + 2 AP + WiFi-STA + 2 wired 802.1X by default)")
+    up.add_argument("--wan", choices=["mpls", "srv6"], default="mpls", help="WAN PE track: mpls (6x AR2200, default) or srv6 (6x NE8000 pic_slot=5)")
+    up.add_argument("--pe-worker", default="local", help="Worker placement for the 6 WAN PEs (default: local; e.g. worker1 for offload)")
     up.add_argument("--no-wlan", action="store_true", help="Skip X_T1_AC1, X_T1_AP1, X_T2_AP1, Terminal05")
     sub.add_parser("status", help="Show active HCIE-Datacom sandbox and Telnet ports")
     sub.add_parser("down", help="Destroy HCIE-Datacom sandbox")

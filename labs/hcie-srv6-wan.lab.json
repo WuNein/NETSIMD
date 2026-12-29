@@ -1,0 +1,410 @@
+{
+  "name": "HCIE-SRv6-WAN",
+  "description": "Standalone HCIE SRv6 WAN Lab (10 nodes, 15 links): 6x NE8000X-M14 (ensp-pod, pic_slot=5, FastIO) + 4x Export AR2220 CEs",
+  "annotations": [
+    {
+      "id": "zone-plane-a",
+      "type": "box",
+      "text": "SRv6 Plane A (X_PE1 / Y_PE1 / Z_PE1, NE8000 GE0/5/x)",
+      "x": 60,
+      "y": 85,
+      "width": 880,
+      "height": 185,
+      "color": "#14b8a6"
+    },
+    {
+      "id": "zone-plane-b",
+      "type": "box",
+      "text": "SRv6 Plane B (X_PE2 / Y_PE2 / Z_PE2, NE8000 GE0/5/x)",
+      "x": 60,
+      "y": 345,
+      "width": 880,
+      "height": 185,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "zone-exports",
+      "type": "box",
+      "text": "Site Export CEs (X_T1_Export1/2, Y_Export1, Z_Export1)",
+      "x": 60,
+      "y": 625,
+      "width": 880,
+      "height": 210,
+      "color": "#f59e0b"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "X_PE1",
+      "name": "X_PE1",
+      "worker": "local",
+      "template": "huaweine8000",
+      "driver": "ensp-pod",
+      "pic_slot": 5,
+      "fast_boot": true,
+      "ui": {
+        "x": 200,
+        "y": 185,
+        "icon": "router",
+        "group": "plane-a"
+      }
+    },
+    {
+      "id": "Y_PE1",
+      "name": "Y_PE1",
+      "worker": "local",
+      "template": "huaweine8000",
+      "driver": "ensp-pod",
+      "pic_slot": 5,
+      "fast_boot": true,
+      "ui": {
+        "x": 500,
+        "y": 185,
+        "icon": "router",
+        "group": "plane-a"
+      }
+    },
+    {
+      "id": "Z_PE1",
+      "name": "Z_PE1",
+      "worker": "local",
+      "template": "huaweine8000",
+      "driver": "ensp-pod",
+      "pic_slot": 5,
+      "fast_boot": true,
+      "ui": {
+        "x": 800,
+        "y": 185,
+        "icon": "router",
+        "group": "plane-a"
+      }
+    },
+    {
+      "id": "X_PE2",
+      "name": "X_PE2",
+      "worker": "local",
+      "template": "huaweine8000",
+      "driver": "ensp-pod",
+      "pic_slot": 5,
+      "fast_boot": true,
+      "ui": {
+        "x": 200,
+        "y": 445,
+        "icon": "router",
+        "group": "plane-b"
+      }
+    },
+    {
+      "id": "Y_PE2",
+      "name": "Y_PE2",
+      "worker": "local",
+      "template": "huaweine8000",
+      "driver": "ensp-pod",
+      "pic_slot": 5,
+      "fast_boot": true,
+      "ui": {
+        "x": 500,
+        "y": 445,
+        "icon": "router",
+        "group": "plane-b"
+      }
+    },
+    {
+      "id": "Z_PE2",
+      "name": "Z_PE2",
+      "worker": "local",
+      "template": "huaweine8000",
+      "driver": "ensp-pod",
+      "pic_slot": 5,
+      "fast_boot": true,
+      "ui": {
+        "x": 800,
+        "y": 445,
+        "icon": "router",
+        "group": "plane-b"
+      }
+    },
+    {
+      "id": "X_T1_Export1",
+      "name": "X_T1_Export1",
+      "worker": "local",
+      "template": "x-ar2220-full",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 160,
+        "y": 735,
+        "icon": "router",
+        "group": "export"
+      }
+    },
+    {
+      "id": "X_T1_Export2",
+      "name": "X_T1_Export2",
+      "worker": "local",
+      "template": "x-ar2220-full",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 380,
+        "y": 735,
+        "icon": "router",
+        "group": "export"
+      }
+    },
+    {
+      "id": "Y_Export1",
+      "name": "Y_Export1",
+      "worker": "local",
+      "template": "x-ar2220-full",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 620,
+        "y": 735,
+        "icon": "router",
+        "group": "export"
+      }
+    },
+    {
+      "id": "Z_Export1",
+      "name": "Z_Export1",
+      "worker": "local",
+      "template": "huaweiar2200",
+      "driver": "qemu",
+      "fast_boot": false,
+      "ui": {
+        "x": 840,
+        "y": 735,
+        "icon": "router",
+        "group": "export"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "L24",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "X_PE1",
+          "interface": "GE0/5/0"
+        },
+        {
+          "node_id": "X_PE2",
+          "interface": "GE0/5/0"
+        }
+      ]
+    },
+    {
+      "id": "L25",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "Y_PE1",
+          "interface": "GE0/5/0"
+        },
+        {
+          "node_id": "Y_PE2",
+          "interface": "GE0/5/0"
+        }
+      ]
+    },
+    {
+      "id": "L23",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "Z_PE1",
+          "interface": "GE0/5/0"
+        },
+        {
+          "node_id": "Z_PE2",
+          "interface": "GE0/5/0"
+        }
+      ]
+    },
+    {
+      "id": "L44",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "X_PE1",
+          "interface": "GE0/5/1"
+        },
+        {
+          "node_id": "Y_PE1",
+          "interface": "GE0/5/1"
+        }
+      ]
+    },
+    {
+      "id": "L45",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "X_PE1",
+          "interface": "GE0/5/2"
+        },
+        {
+          "node_id": "Z_PE1",
+          "interface": "GE0/5/1"
+        }
+      ]
+    },
+    {
+      "id": "L26",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "Y_PE1",
+          "interface": "GE0/5/2"
+        },
+        {
+          "node_id": "Z_PE1",
+          "interface": "GE0/5/2"
+        }
+      ]
+    },
+    {
+      "id": "L47",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "X_PE2",
+          "interface": "GE0/5/1"
+        },
+        {
+          "node_id": "Y_PE2",
+          "interface": "GE0/5/1"
+        }
+      ]
+    },
+    {
+      "id": "L46",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "X_PE2",
+          "interface": "GE0/5/2"
+        },
+        {
+          "node_id": "Z_PE2",
+          "interface": "GE0/5/1"
+        }
+      ]
+    },
+    {
+      "id": "L27",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "Y_PE2",
+          "interface": "GE0/5/2"
+        },
+        {
+          "node_id": "Z_PE2",
+          "interface": "GE0/5/2"
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "X_T1_Export1",
+          "interface": "GE0/0/0"
+        },
+        {
+          "node_id": "X_T1_Export2",
+          "interface": "GE0/0/0"
+        }
+      ]
+    },
+    {
+      "id": "L28",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "X_PE1",
+          "interface": "GE0/5/7"
+        },
+        {
+          "node_id": "X_T1_Export1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L29",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "X_PE2",
+          "interface": "GE0/5/7"
+        },
+        {
+          "node_id": "X_T1_Export2",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L32",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "Y_PE1",
+          "interface": "GE0/5/7"
+        },
+        {
+          "node_id": "Y_Export1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L33",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "Y_PE2",
+          "interface": "GE0/5/7"
+        },
+        {
+          "node_id": "Y_Export1",
+          "interface": "GE0/0/2"
+        }
+      ]
+    },
+    {
+      "id": "L30",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "Z_PE1",
+          "interface": "GE0/5/7"
+        },
+        {
+          "node_id": "Z_Export1",
+          "interface": "GE0/0/1"
+        }
+      ]
+    },
+    {
+      "id": "L31",
+      "type": "p2p",
+      "endpoints": [
+        {
+          "node_id": "Z_PE2",
+          "interface": "GE0/5/7"
+        },
+        {
+          "node_id": "Z_Export1",
+          "interface": "GE0/0/2"
+        }
+      ]
+    }
+  ]
+}
