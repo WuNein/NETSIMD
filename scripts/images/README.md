@@ -57,14 +57,38 @@ netsim/
 
 ---
 
-## 一键离线重建所有 Pod 底座镜像
+## 已验证原版镜像清单与 SHA-256 校验（EmulatedLab 兼容性说明）
 
-首次部署到新机器，或升级了补丁源码后，运行：
+> **社区镜像来源参考**：以下基准镜像最初来自 EmulatedLab 社区分享（`https://pan.baidu.com/s/1pne2aQzVlnKGBhMiypomHg?pwd=4yhd`）。  
+> **重要兼容性提示**：EmulatedLab 后续对部分镜像做过版本更新，**新版镜像不一定与本仓库的离线补丁完全兼容**，尤其是经过二进制/启动脚本适配的 **`huaweis6700`（NAC 适配器）** 与 **`x-s5700-redirect`（流量重定向中继）**：
+> - `huaweis6700` 的 NAC 适配器强依赖镜像内 `/opt/ensp-appliance/libsvc_sfe_nac.so` 的精确版本（SHA-256：`331d027de44d2211f1770abad952be362c04ea8a609baf7b13effb8d6e3c3889`），构建脚本会在版本不匹配时自动中止，防止静默失效。
+> - `x-s5700-redirect` 依赖 `/boot/core.gz` 内 `init` 的 `31000+n,32000+n` 端口转发钩子；若上游更新了 `core.gz` 结构，请先检查 `init` 再构建。
+> - 使用前建议先运行 `bash scripts/images/prepare_hcie.sh --check` 核对原版 `qcow2` 的 SHA-256。
+
+| 模板 / 基准目录 | 磁盘文件 | 大小 | 已验证 SHA-256 | 兼容性敏感度 |
+|---|---|---|---|---|
+| `huaweis6700-V600R025C10SPC500-NAC` | `virtioa.qcow2` | 1.9G | `0557c93a3324a793fde70e7ade784762fd17defbaa94fcae7b2e753094404e26` | **高**（强绑定 `libsvc_sfe_nac.so` SHA-256） |
+| `huaweis5700-V200R001C00-EmulatedLab` | `hda.qcow2` | 305M | `daeb2360880cd2e291201fbb161577ea9b66d4f13a57344ff661bb1eff5695f7` | **高**（`x-s5700-redirect` 依赖 `core.gz/init` 端口钩子） |
+| `huaweiar2200-V200R003C00-EmulatedLab` | `hda.qcow2` | 117M | `11ae10cbdd84ee931d3dbb55b96d37fa7672643e66c2d95d948632ad1dade70f` | 中（`x-ar2220-full` 替换 `/dev/upload/ar-*`） |
+| `huaweine8000-V800R025C10SPC500-EmulatedLab` | `virtioa.qcow2` | 1.2G | `cd22c19ed5b9e09d678011c8ccefeb0fb5b70f9cd83e11c39befaf9c08fa15dd` | 中（PIC 槽位补丁按符号自动定位，FastIO 通过 `ld.so.preload` 注入） |
+| `huaweiac-V600R025C10SPC500-EmulatedLab` | `virtioa.qcow2` | 1.1G | `e626620719b9d0f474b08c61bd64274b0e56a55d84cd1367370bc45731221637` | 低 |
+| `huaweiap-V600R025C10SPC100-EmulatedLab` | `virtioa.qcow2` | 974M | `cc18dce0d6a8921cb6e86e02f82ab03f83d8258a64fba85ec4718dc506becafd` | 低 |
+| `x-usg6000v` | `hda.qcow2` | 872M | `2703f584fd94b687f502c4fe4a68b21defd09276ba3b3eb83624d559a5b651ff` | 低（原盘直接运行，无需打补丁） |
+
+---
+
+## 一键校验与构建 HCIE 全套底座镜像
+
+1. 将自备的原版镜像放到 `./images/qemu/`（与上表目录名对应），先校验哈希：
 
 ```bash
-bash netsim/scripts/images/s6700/build.sh
-bash netsim/scripts/images/ne8000/build.sh
-python3 netsim/scripts/images/ensppod/build_pod_base.py all --force
+bash scripts/images/prepare_hcie.sh --images-dir ./images --data-dir ./data --check
 ```
 
-> 所有离线构建脚本均支持 **无 root 运行**，不会改动原版 `images/qemu/` 底盘，仅生成 CoW 衍生镜像。
+2. 一键构建全部可用衍生镜像（`x-ar2220-full`、`x-s5700-redirect`、`huaweis6700-base.qcow2`、`huaweine8000-base.qcow2`）。若已从 GitHub Release 下载预编译补丁包 `netsim-hcie-patches-linux-amd64.tar.gz` 并解压到 `./patches`，加上 `--patch-dir ./patches` 可**免安装 Go / GCC**：
+
+```bash
+bash scripts/images/prepare_hcie.sh --images-dir ./images --data-dir ./data [--patch-dir ./patches]
+```
+
+> 所有离线构建脚本均支持 **无 root 运行**，不会改动原版 `images/qemu/` 底盘，仅生成独立或 CoW 衍生镜像。

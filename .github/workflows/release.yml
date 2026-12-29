@@ -1,0 +1,86 @@
+name: Release NetRL-Sandbox (netsimd + HCIE Patches)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Install C multilib toolchain (for i386 ar-port-bridge & .so shims)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc gcc-multilib libc6-dev-i386
+
+      - name: Run Go vet & -race test suite
+        run: |
+          make vet
+          make race
+
+      - name: Build netsimd & netsim-nic-agent (linux/amd64)
+        run: |
+          make build
+
+      - name: Build & test original HCIE patch binaries (zero proprietary assets)
+        run: |
+          bash scripts/images/s6700/build.sh
+          bash scripts/images/ne8000/build.sh
+          mkdir -p dist/patches
+          cp scripts/images/s6700/dist/libhws6700_nac_adapter.so dist/patches/
+          cp scripts/images/ne8000/dist/libne8k_fastio.so dist/patches/
+          cp scripts/images/ne8000/patch_pic_slot.py dist/patches/
+          gcc -m32 -O2 -ffreestanding -fno-builtin -nostdlib -fno-stack-protector -fno-pic -no-pie -Wall -Wextra \
+            scripts/ar2220/ar-port-bridge.c -o dist/patches/ar-port-bridge
+          (cd scripts/redirect/guest && GOARCH=386 CGO_ENABLED=0 go build -ldflags='-s -w' -o ../../../dist/patches/s5700-redirect-relay .)
+          chmod +x dist/patches/ar-port-bridge dist/patches/s5700-redirect-relay
+
+      - name: Package release tarballs & SHA256SUMS
+        run: |
+          mkdir -p release-assets
+          tar -C bin -czf release-assets/netsim-linux-amd64.tar.gz netsimd netsim-nic-agent
+          tar -C dist/patches -czf release-assets/netsim-hcie-patches-linux-amd64.tar.gz \
+            ar-port-bridge s5700-redirect-relay libhws6700_nac_adapter.so libne8k_fastio.so patch_pic_slot.py
+          (cd release-assets && sha256sum *.tar.gz > SHA256SUMS.txt)
+          cat release-assets/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-assets/netsim-linux-amd64.tar.gz
+            release-assets/netsim-hcie-patches-linux-amd64.tar.gz
+            release-assets/SHA256SUMS.txt
+          body: |
+            ## NetRL-Sandbox (`netsimd`) Release
+
+            ### 包含产物（100% 自研编译产物，不含任何第三方商业镜像）
+            - **`netsim-linux-amd64.tar.gz`**：`netsimd` 守护进程 + `netsim-nic-agent` 静态容器网卡代理。
+            - **`netsim-hcie-patches-linux-amd64.tar.gz`**：免 GCC / 免 Go 离线补丁包：
+              - `ar-port-bridge`（`x-ar2220-full` 17 口与 802.1Q Tag 修复）
+              - `s5700-redirect-relay`（`x-s5700-redirect` Untagged + 802.1Q Trunk 重定向中继）
+              - `libhws6700_nac_adapter.so`（S6730H-V2 有线 802.1X/MAC 动态 VLAN 适配器）
+              - `libne8k_fastio.so` + `patch_pic_slot.py`（NE8000 FastIO 低延迟驱动与 PIC 槽位 1–9 补丁）
+
+            ### HCIE 底座一键构建（自备原版镜像）
+            1. 准备原版基准镜像至 `./images/qemu/`（社区参考源 EmulatedLab：`https://pan.baidu.com/s/1pne2aQzVlnKGBhMiypomHg?pwd=4yhd`；注意上游后续有更新，**先校验 SHA-256**，尤其是 `huaweis6700` 与 `huaweis5700`）。
+            2. 解压补丁包到 `./patches`，执行一键校验与构建：
+               ```bash
+               bash scripts/images/prepare_hcie.sh --images-dir ./images --data-dir ./data --check
+               bash scripts/images/prepare_hcie.sh --images-dir ./images --data-dir ./data --patch-dir ./patches
+               ```
+            3. 完整基准镜像 SHA-256 校验表见 [`scripts/images/README.md`](scripts/images/README.md)。

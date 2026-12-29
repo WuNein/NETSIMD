@@ -3,9 +3,9 @@ bin/
 *.exe
 
 # Runtime data & vendor images (bring your own images)
-data/
-netsim-data/
-images/
+/data/
+/netsim-data/
+/images/
 *.qcow2
 *.img
 *.vmdk

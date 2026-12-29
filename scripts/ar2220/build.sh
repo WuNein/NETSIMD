@@ -1,19 +1,24 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-images=$(realpath ../../../images)
+images="${NETSIM_IMAGES_DIR:-$(realpath ../../../images)}"
 src=$images/qemu/huaweiar2200-V200R003C00-EmulatedLab/hda.qcow2
 out=$images/qemu/x-ar2220-full
-mkdir -p "$out"
+mkdir -p "$out" "$images/templates"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-echo "[1/4] Compiling VLAN-aware ar-port-bridge and preparing ar-autoconfig..."
+echo "[1/4] Preparing VLAN-aware ar-port-bridge and ar-autoconfig..."
 cp ar-autoconfig.sh "$tmp/ar-autoconfig"
 chmod 755 "$tmp/ar-autoconfig"
-gcc -m32 -O2 -ffreestanding -fno-builtin -nostdlib -fno-stack-protector -fno-pic -no-pie -Wall -Wextra \
-    ar-port-bridge.c -o "$tmp/ar-port-bridge"
+if [ -n "${AR_PORT_BRIDGE_BIN:-}" ] && [ -f "${AR_PORT_BRIDGE_BIN}" ]; then
+    echo "      Using prebuilt ar-port-bridge: ${AR_PORT_BRIDGE_BIN}"
+    cp "${AR_PORT_BRIDGE_BIN}" "$tmp/ar-port-bridge"
+else
+    gcc -m32 -O2 -ffreestanding -fno-builtin -nostdlib -fno-stack-protector -fno-pic -no-pie -Wall -Wextra \
+        ar-port-bridge.c -o "$tmp/ar-port-bridge"
+fi
 chmod 755 "$tmp/ar-port-bridge"
 
 echo "[2/4] Extracting ext partition from base AR2200 image..."

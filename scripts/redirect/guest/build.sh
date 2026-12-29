@@ -1,13 +1,22 @@
 #!/bin/bash
 set -euo pipefail
-cd "$(dirname "$0")"
-images=$(realpath ../../../../images)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR"
+images="${NETSIM_IMAGES_DIR:-$(realpath "$SCRIPT_DIR/../../../../images")}"
 src=$images/qemu/huaweis5700-V200R001C00-EmulatedLab/hda.qcow2
 out=$images/qemu/x-s5700-redirect
-test ! -e "$out/hda.qcow2"
+if [ -e "$out/hda.qcow2" ] && [ "${FORCE_REBUILD:-0}" != "1" ]; then
+    echo "Target already exists: $out/hda.qcow2 (set FORCE_REBUILD=1 to overwrite)" >&2
+    exit 1
+fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-GOARCH=386 CGO_ENABLED=0 go build -ldflags='-s -w' -o "$tmp/relay" .
+if [ -n "${S5700_RELAY_BIN:-}" ] && [ -f "${S5700_RELAY_BIN}" ]; then
+    echo "Using prebuilt s5700-redirect-relay: ${S5700_RELAY_BIN}"
+    cp "${S5700_RELAY_BIN}" "$tmp/relay"
+else
+    GOARCH=386 CGO_ENABLED=0 go build -ldflags='-s -w' -o "$tmp/relay" .
+fi
 cd "$tmp"
 qemu-img convert -O raw "$src" disk
 read start count < <(sfdisk -d disk | sed -nE 's/^disk1 .*start= *([0-9]+), size= *([0-9]+),.*/\1 \2/p')
@@ -23,7 +32,13 @@ printf 'rm /boot/core.gz\nwrite core.gz /boot/core.gz\n' | debugfs -w fs
 debugfs -R 'dump /boot/core.gz verify' fs
 cmp core.gz verify
 dd if=fs of=disk bs=1M seek=$((start*512)) oflag=seek_bytes conv=notrunc status=none
-mkdir -p "$out"
-qemu-img convert -O qcow2 -c disk "$out/hda.qcow2"
-qemu-img check "$out/hda.qcow2"
-sed 's/^name: S5700$/name: S5700 Redirect Lab/' "$images/templates/huaweis5700.yml" > "$images/templates/x-s5700-redirect.yml"
+mkdir -p "$out" "$images/templates"
+qemu-img convert -O qcow2 -c disk "$out/hda.qcow2.new"
+qemu-img check "$out/hda.qcow2.new"
+mv "$out/hda.qcow2.new" "$out/hda.qcow2"
+tpl_src="$images/templates/huaweis5700.yml"
+if [ ! -f "$tpl_src" ]; then
+    tpl_src="$(realpath "$SCRIPT_DIR/../../../templates/huaweis5700.yml")"
+fi
+sed 's/^name: S5700$/name: S5700 Redirect Lab/' "$tpl_src" > "$images/templates/x-s5700-redirect.yml"
+echo "Done -> $out/hda.qcow2"
